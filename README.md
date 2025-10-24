@@ -13,41 +13,41 @@ Use this template to inform your clients about:
 
 ---
 
-## Group number : 
+## Group number : A20
 
 ---
 
 ---
 
-## Start-up : (Start-up 1/Start-up 2) 
+## Start-up : Start-up 2
 
 ---
 
 ### Start-up Members:
 
 Name | Student ID | Feature Contribution |
------|------------|--------------|
+Khalid Alao |2459592||
 
 
 ---
 
 ## Project Idea:
 
-### UN Sustainable Development Goal number: 
+### UN Sustainable Development Goal number: 11
 
-### Problem Statement: 
+### Problem Statement: Disable residents often lack reliable information about wheelchair access, signage, or safe facilities in urban spaces 
 
 ### Motivation:
 
-### Features:
+### Features: Business User Authentication, Accessibility Insights Dashboard, Learning Resources Library, Issue Analysis Tool, Improvement Planning, Compliance Checklist
 
 ---
 
 ## Technologies
 
 1. Design:
-2. Back-end: 
-3. Front-end:
+2. Back-end: Spring Boot
+3. Front-end: React
 4. Database: 
 5. Testing:
 
