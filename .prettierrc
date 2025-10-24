@@ -1,0 +1,30 @@
+{
+
+    "printWidth": 100,
+    "tabWidth": 2,
+    "useTabs": false,
+    
+
+    "singleQuote": true,
+    "jsxSingleQuote": true,
+    "quoteProps": "as-needed",
+    
+
+    "trailingComma": "es5",
+    "semi": true,
+    "bracketSpacing": true,
+    "bracketSameLine": false,
+    
+
+    "arrowParens": "avoid",
+    "endOfLine": "lf",
+    
+    "overrides": [
+      {
+        "files": "*.md",
+        "options": {
+          "proseWrap": "always"
+        }
+      }
+    ]
+  }
