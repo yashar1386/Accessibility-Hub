@@ -26,8 +26,8 @@ Use this template to inform your clients about:
 ### Start-up Members:
 
 Name | Student ID | Feature Contribution |
-Khalid Alao |2459592||
-Yashar Refahi | 2422041 |
+Khalid Alao |2459592|| Business User Authentication & Acccessibility Dashboard
+Yashar Refahi | 2422041 | Learning Resources Library
 
 
 ---
