@@ -38,7 +38,7 @@ Yashar Refahi | 2422041 | Learning Resources Library
 
 ### Problem Statement: Disable residents often lack reliable information about wheelchair access, signage, or safe facilities in urban spaces 
 
-### Motivation:
+### Motivation: Create a business-side solution to our given problem statement
 
 ### Features: Business User Authentication, Accessibility Insights Dashboard, Learning Resources Library, Issue Analysis Tool, Improvement Planning, Compliance Checklist
 
