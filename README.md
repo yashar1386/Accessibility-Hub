@@ -25,10 +25,13 @@ Use this template to inform your clients about:
 
 ### Start-up Members:
 
-Name | Student ID | Feature Contribution |
+N
 Khalid Alao |2459592|| Business User Authentication & Acccessibility Dashboard
+---
 Yashar Refahi | 2422041 | Learning Resources Library
+---
 Fawaz Qasir |     | Compliance Checklist
+---
 Hussnain Ashraf |      | Improvement Planning 
 
 
