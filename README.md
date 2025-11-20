@@ -28,11 +28,11 @@ Use this template to inform your clients about:
 
 Khalid Alao |2459592| Business User Authentication & Acccessibility Dashboard
 ---
-Yashar Refahi | 2422041 | Learning Resources Library
+Yashar Refahi |2422041| Learning Resources Library
 ---
-Fawaz Qasir |     | Compliance Checklist
+Fawaz Qasir |2376813| Compliance Checklist
 ---
-Hussnain Ashraf |      | Improvement Planning 
+Hussnain Ashraf |2337868| Improvement Planning 
 ---
 
 
