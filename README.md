@@ -15,13 +15,10 @@ Use this template to inform your clients about:
 
 ## Group number : A20
 
----
-
----
 
 ## Start-up : Start-up 2
 
----
+
 
 ### Start-up Members:
 
