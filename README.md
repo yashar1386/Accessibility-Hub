@@ -28,6 +28,8 @@ Use this template to inform your clients about:
 Name | Student ID | Feature Contribution |
 Khalid Alao |2459592|| Business User Authentication & Acccessibility Dashboard
 Yashar Refahi | 2422041 | Learning Resources Library
+Fawaz Qasir |.     | Compliance Checklist
+Hussnain Ashraf |      | Improvement Planning 
 
 
 ---
@@ -65,3 +67,4 @@ Yashar Refahi | 2422041 | Learning Resources Library
 ---
 
 ### Usage instructions 
+
