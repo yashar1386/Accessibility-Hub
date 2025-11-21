@@ -15,21 +15,31 @@ Use this template to inform your clients about:
 
 ## Group number : A20
 
----
-
----
 
 ## Start-up : Start-up 2
 
----
+
 
 ### Start-up Members:
 
+<<<<<<< HEAD
 Name | Student ID | Feature Contribution |
 Khalid Alao |2459592|| Business User Authentication & Acccessibility Dashboard
 Yashar Refahi | 2422041 | Learning Resources Library
 Fawaz Qasir |.     | Compliance Checklist
 Hussnain Ashraf |      | Improvement Planning 
+=======
+
+Khalid Alao |2459592| Business User Authentication & Acccessibility Dashboard
+---
+Yashar Refahi |2422041| Learning Resources Library
+---
+Fawaz Qasir |2376813| Compliance Checklist
+---
+Hussnain Ashraf |2337868| Improvement Planning 
+---
+
+>>>>>>> caf39c299d141c423d65599ee226e3c0e8721616
 
 
 ---
