@@ -14,29 +14,34 @@ const [errors, setErrors] = useState({
     password: ""
 });
 
+
+function handleSubmit(e) {
+    e.preventDefault();
+
+const emailValue = emailRef.current.value.trim();
+const passwordValue = passwordRef.current.value.trim();
+
+  }
+
     return (
         <main className="loginContainer">
             <section className="loginCard">
                 
-<form>
-<label>
-Email:
-</label><input/><br></br>
+<form onSubmit={handleSubmit}>
+<label>Email:</label>
+<input/><br></br>
 
-<label>
-    Password:
-</label><input/><br></br>
+<label>Password:</label>
+<input/><br></br>
 
 
-<label>Remember Me</label>
-<input type="checkbox"/>
-
-<button>Submit</button>
-
-<button>Create Account</button>
 
 
-<button>Forgot Account</button>
+<button type="button" >Submit</button>
+
+<button type="button">Create Account</button>
+
+<button type="button">Forgot Account</button>
 </form>
 
                 </section>
@@ -45,9 +50,5 @@ Email:
 
     );
 }
-
-
-
-
 
 export default Login;
