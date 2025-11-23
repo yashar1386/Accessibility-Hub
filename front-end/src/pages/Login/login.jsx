@@ -1,54 +1,36 @@
-import React from "react";
-import { useState } from "react";
-import { useRef } from "react";
+import React from 'react';
+import LoginForm from './LoginForm';
+import LoginFeatures from './LoginFeatures';
+import styles from './login.module.css';
 
-function Login() {
+function LoginPage() {
+// onSuccess could be wired to context or navigation
+const handleSuccess = (payload) => {
+// placeholder: in real app store token & redirect
+console.log('Login success', payload);
+};
 
-const emailRef = useRef(null);
-const passwordRef = useRef(null);
+return (
+<main className={styles.loginContainer}>
+<section className={styles.loginCard}>
+<header className={styles.brand}>
+<h1>Accessibility Hub</h1>
+<p className={styles.subtitle}>Business Portal</p>
+</header>
 
-const [rememberMe, setRememberMe] = useState(false);
-const [submitted, setSubmitted] = useState(false);
-const [errors, setErrors] = useState({
-    email: "",
-    password: ""
-});
+<LoginForm onSuccess={handleSuccess} />
 
+<div className={styles.secondaryActions}>
+ 
+<button className={styles.createAccountButton} type="button">Create Business Account</button>
+</div>
+</section>
 
-function handleSubmit(e) {
-    e.preventDefault();
-
-const emailValue = emailRef.current.value.trim();
-const passwordValue = passwordRef.current.value.trim();
-
-  }
-
-    return (
-        <main className="loginContainer">
-            <section className="loginCard">
-                
-<form onSubmit={handleSubmit}>
-<label>Email:</label>
-<input/><br></br>
-
-<label>Password:</label>
-<input/><br></br>
-
-
-
-
-<button type="button" >Submit</button>
-
-<button type="button">Create Account</button>
-
-<button type="button">Forgot Account</button>
-</form>
-
-                </section>
-            </main>
-
-
-    );
+<aside className={styles.rightColumn}>
+<LoginFeatures />
+</aside>
+</main>
+);
 }
 
-export default Login;
+export default LoginPage;
