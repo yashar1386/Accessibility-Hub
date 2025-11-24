@@ -1,10 +1,13 @@
 import React from "react";
 import "./dashboard.css";
+import { useAuthContext } from "../../context/AuthContext";
 
 const Dashboard = () => {
-  // Dummy user + dummy metrics
-  const userName = "Michael"; // placeholder
-  const businessName = "Accessibility Business Ltd"; // placeholder
+  // Fake user + dummy metrics
+  const { user } = useAuthContext();
+
+  const userName = user?.name || "User";
+  const businessName = "Accessibility Business Ltd"; 
 
   return (
     <div className="dashboard-container">
