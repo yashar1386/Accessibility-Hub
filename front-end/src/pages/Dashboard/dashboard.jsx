@@ -1,56 +1,122 @@
-import React from 'react';
-import './dashboard.css';
+import React from "react";
+import "./dashboard.css";
 
-function Dashboard() {
+const Dashboard = () => {
+  // Dummy user + dummy metrics
+  const userName = "Michael"; // placeholder
+  const businessName = "Accessibility Business Ltd"; // placeholder
 
-// placeholder data — replace with API-driven data later
-return (
-<main className="dashboardRoot">
-<header className="dashboardHeader">
-<h2>Welcome back, Business Admin </h2>
-</header>
+  return (
+    <div className="dashboard-container">
 
-<section className="scoreCards">
-<div className="card">
-<h3>Overall Score</h3>
-<p className="large">72%</p>
-<p>🟢 +8%</p>
-</div>
+      
+      <header className="dashboard-header">
+        <div className="logo">ACCESSIBILITY HUB</div>
+        <div className="business-info">
+          {businessName} <span className="user-icon">👤</span>
+        </div>
+      </header>
 
-<div className="card">
-<h3>Active Issues</h3>
-<p className="large">12</p>
-<p>🔴 3 Urgent</p>
-</div>
+      
+      <nav className="subnav">
+        <button className="active">Dashboard</button>
+        <button>Learn</button>
+        <button>Analysis</button>
+        <button>Plan</button>
+        <button>Checklist</button>
+      </nav>
 
-<div className="card">
-<h3>Compliance Status</h3>
-<p className="large">65%</p>
-<p>🟡 On Track</p>
-</div>
-</section>
+      
+      <section className="welcome-section">
+        <h2>Welcome back, {userName}! </h2>
+        <p>Here's your current accessibility status</p>
+      </section>
 
-<section className="mainGrid">
-<div className="progressCard card">
-<h3>Progress Over Time</h3>
-<div className="chartPlaceholder">[Chart placeholder]</div>
-</div>
+      
+      <section className="metric-row">
+        <div className="metric-card">
+          <h3>OVERALL SCORE</h3>
+          <p className="metric-value primary">72%</p>
+          <p className="metric-sub green"> +8% This month</p>
+        </div>
 
-<div className="commonIssues card">
-<h3>Common Issues</h3>
-<ul>
-<li>🚪 Narrow doorways — 8 reports</li>
-<li>📋 No Braille menus — 5 reports</li>
-</ul>
-</div>
-</section>
+        <div className="metric-card">
+          <h3>ACTIVE ISSUES</h3>
+          <p className="metric-value red">12</p>
+          <p className="metric-sub red"> 3 Urgent</p>
+        </div>
 
-<section className="actionsRow">
-<button className="primary">Complete Checklist</button>
-<button className="secondary">Create Improvement Plan</button>
-</section>
-</main>
-);
-}
+        <div className="metric-card">
+          <h3>COMPLIANCE STATUS</h3>
+          <p className="metric-value yellow">65%</p>
+          <p className="metric-sub yellow"> On Track</p>
+        </div>
+      </section>
+
+      
+      <section className="main-grid">
+
+        
+        <div className="progress-card">
+          <h3>PROGRESS OVER TIME</h3>
+          <div className="fake-chart">
+            {/* CSS-based graph bars */}
+            <div className="chart-bar h-20"></div>
+            <div className="chart-bar h-40"></div>
+            <div className="chart-bar h-60"></div>
+            <div className="chart-bar h-50"></div>
+            <div className="chart-bar h-70"></div>
+            <div className="chart-bar h-90"></div>
+          </div>
+          <div className="chart-months">
+            <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+          </div>
+        </div>
+
+      
+        <div className="common-issues-card">
+          <h3>COMMON ISSUES</h3>
+
+          <div className="issue">
+            <h4>Narrow Doorways</h4>
+            <p>Main entrance below 32 inches wide</p>
+            <p className="severity red">High Severity • 8 reports</p>
+            <button className="primary-btn">Add to Plan</button>
+          </div>
+
+          <div className="issue">
+            <h4>No Braille Menus</h4>
+            <p>Missing accessible menu formats</p>
+            <p className="severity yellow">Medium Severity • 5 reports</p>
+            <button className="primary-btn">Add to Plan</button>
+          </div>
+        </div>
+      </section>
+
+      
+      <section className="bottom-grid">
+
+        
+        <div className="quick-card">
+          <h3>QUICK ACTIONS</h3>
+          <button className="secondary-btn"> Complete Checklist</button>
+          <button className="secondary-btn"> Create Improvement Plan</button>
+          <button className="secondary-btn"> View Learning Resources</button>
+          <button className="secondary-btn"> Generate Report</button>
+        </div>
+
+     
+        <div className="activity-card">
+          <h3>RECENT ACTIVITY</h3>
+
+          <p> Issue resolved: Door width — 2 hours ago</p>
+          <p> New issue: Bathroom access — 5 hours ago</p>
+          <p> Checklist item completed — 1 day ago</p>
+        </div>
+      </section>
+
+    </div>
+  );
+};
 
 export default Dashboard;

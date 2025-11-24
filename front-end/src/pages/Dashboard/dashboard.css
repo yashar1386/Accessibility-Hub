@@ -1,0 +1,204 @@
+
+:root {
+  --bg: #F5F7FA;
+  --white: #ffffff;
+
+  --primary-blue: #0077B6;
+  --dark: #1E272E;
+  --alert-red: #D63E31;
+  --warning-yellow: #F4C542;
+
+  --green: #2ecc71;
+}
+
+.dashboard-container {
+  background: var(--bg);
+  padding: 2rem;
+  min-height: 100vh;
+  font-family: sans-serif;
+}
+
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.business-info {
+  font-size: 1.1rem;
+}
+
+
+.subnav {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.subnav button {
+  background: transparent;
+  border: none;
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.subnav .active {
+  border-bottom: 3px solid var(--primary-blue);
+  font-weight: bold;
+}
+
+
+.welcome-section {
+  margin-bottom: 1.5rem;
+}
+
+
+.metric-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.metric-card {
+  background: var(--white);
+  padding: 1.5rem;
+  border-radius: 10px;
+}
+
+.metric-value {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.metric-value.primary {
+  color: var(--primary-blue);
+}
+
+.metric-value.red {
+  color: var(--alert-red);
+}
+
+.metric-value.yellow {
+  color: var(--warning-yellow);
+}
+
+.metric-sub {
+  margin-top: 0.5rem;
+}
+
+.metric-sub.red {
+  color: var(--alert-red);
+}
+
+.metric-sub.green {
+  color: var(--green);
+}
+
+.metric-sub.yellow {
+  color: var(--warning-yellow);
+}
+
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+
+.progress-card {
+  background: var(--white);
+  padding: 1.5rem;
+  border-radius: 10px;
+}
+
+.fake-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  height: 150px;
+  margin-top: 1rem;
+}
+
+.chart-bar {
+  width: 20px;
+  background: var(--primary-blue);
+  border-radius: 4px;
+}
+
+.h-20 { height: 20%; }
+.h-40 { height: 40%; }
+.h-60 { height: 60%; }
+.h-50 { height: 50%; }
+.h-70 { height: 70%; }
+.h-90 { height: 90%; }
+
+.chart-months {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+}
+
+
+.common-issues-card {
+  background: var(--white);
+  padding: 1.5rem;
+  border-radius: 10px;
+}
+
+.issue {
+  margin-bottom: 1.5rem;
+}
+
+.severity.red {
+  color: var(--alert-red);
+}
+
+.severity.yellow {
+  color: var(--warning-yellow);
+}
+
+.primary-btn {
+  margin-top: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: var(--primary-blue);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+
+.quick-card, .activity-card {
+  background: var(--white);
+  padding: 1.5rem;
+  border-radius: 10px;
+}
+
+.secondary-btn {
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--primary-blue);
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
