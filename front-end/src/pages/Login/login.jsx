@@ -2,8 +2,18 @@ import React from 'react';
 import LoginForm from './LoginForm';
 import LoginFeatures from './LoginFeatures';
 import styles from './login.module.css';
+import { useNavigate } from 'react-router-dom';
 
 function LoginPage() {
+
+const navigate = useNavigate();
+
+ // Add this simple function
+  const goToDemo = () => {
+    navigate('/dashboard');
+  };
+
+
 // onSuccess could be wired to context or navigation
 const handleSuccess = (payload) => {
 // placeholder: in real app store token & redirect
@@ -19,6 +29,25 @@ return (
 </header>
 
 <LoginForm onSuccess={handleSuccess} />
+
+
+  {/* Simple demo button */}
+        <button 
+          onClick={goToDemo}
+          style={{
+            background: '#28a745',
+            color: 'white',
+            border: 'none',
+            padding: '12px',
+            borderRadius: '8px',
+            cursor: 'pointer',
+            fontSize: '16px',
+            width: '100%',
+            margin: '10px 0'
+          }}
+        >
+          🚀 View Demo Dashboard
+        </button>
 
 <div className={styles.secondaryActions}>
  
