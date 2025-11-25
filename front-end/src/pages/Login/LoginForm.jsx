@@ -1,6 +1,6 @@
 
 import React, { useRef, useState } from 'react';
-import { useAuth } from '../context/AuthContext';
+import { useAuthContext} from '../../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import styles from './LoginForm.module.css';
 
@@ -12,7 +12,7 @@ function LoginForm() {
   const [errors, setErrors] = useState({ email: '', password: '' });
 
 
-  const { login, loading } = useAuth();
+  const { login, loading } = useAuthContext();
   const navigate = useNavigate();
 
 
@@ -56,7 +56,7 @@ function LoginForm() {
     if (valid) {
       setSubmitted(true);
       
-      // 🔗 NEW: Use AuthContext login instead of onSuccess prop
+   
       const result = await login(emailValue, passwordValue);
       
       if (result.success) {

@@ -1,61 +1,32 @@
-
-import { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useContext, useState } from "react";
 
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(() => {
-    // Persist login across refresh 
-    const stored = localStorage.getItem("user");
-    return stored ? JSON.parse(stored) : null;
-  });
-
+  const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  
-  const login = async (email, password) => {
+  const login = async (email) => {
     setLoading(true);
-    
-    // Simulate API call 
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    // Create realistic user data for demo
-    const user = {
-      id: Date.now(),
-      name: email.split("@")[0], 
-      email: email,
-      role: "BUSINESS_OWNER",
-      business: {
-        id: 1,
-        name: `${email.split("@")[0]}'s Business`,
-        type: "RESTAURANT", 
-        verified: true
-      }
-    };
 
-    setUser(user);
-    localStorage.setItem("user", JSON.stringify(user));
+    // Simulate loading delay so your demo looks realistic
+    await new Promise((res) => setTimeout(res, 1000));
+
+    setUser({ email });
     setLoading(false);
-    
-    return { success: true, user };
+
+    return { success: true };
   };
 
   const logout = () => {
     setUser(null);
-    localStorage.removeItem("user");
   };
 
   return (
-    <AuthContext.Provider value={{ 
-      user, 
-      login, 
-      logout, 
-      loading,
-      isAuthenticated: !!user 
-    }}>
+    <AuthContext.Provider value={{ user, login, logout, loading }}>
       {children}
     </AuthContext.Provider>
   );
 };
 
-export const useAuth = () => useContext(AuthContext);
+export const useAuthContext = () => useContext(AuthContext);

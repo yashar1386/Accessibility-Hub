@@ -4,7 +4,7 @@ import { useAuthContext } from "../../context/AuthContext";
 
 const Dashboard = () => {
   // Fake user + dummy metrics
-  const { user } = useAuthContext();
+  const { user, logout } = useAuthContext();
 
   const userName = user?.name || "User";
   const businessName = "Accessibility Business Ltd"; 
@@ -33,6 +33,7 @@ const Dashboard = () => {
       <section className="welcome-section">
         <h2>Welcome back, {userName}! </h2>
         <p>Here's your current accessibility status</p>
+         <button onClick={logout}>Logout</button>
       </section>
 
       
