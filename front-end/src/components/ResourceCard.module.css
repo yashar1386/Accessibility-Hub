@@ -1,0 +1,82 @@
+/* front-end/src/components/ResourceCard.module.css */
+
+.card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.15s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.tag {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8em;
+    font-weight: 600;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+/* Using colors from the scheme provided previously: #0077B6 (Primary), #00B894 (Secondary), #1E272E (Dark) */
+.tagVideo {
+    background-color: #e6fff7; 
+    color: #00B894; /* Secondary Green */
+}
+.tagBlueprint {
+    background-color: #d8dee3;
+    color: #1E272E; /* High Contrast Dark */
+}
+.tagCaseStudy {
+    background-color: #e0f0ff; 
+    color: #0077B6; /* Primary Blue */
+}
+.tagGuide {
+    background-color: #f0f0f0;
+    color: #444; 
+}
+
+
+.title {
+    color: #1E272E; /* High Contrast Dark */
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.2em;
+}
+
+.description {
+    color: #1E272E;
+    font-size: 0.9em;
+    flex-grow: 1; 
+    margin-bottom: 15px;
+    opacity: 0.8;
+}
+
+.meta {
+    font-size: 0.8em;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.button {
+    background-color: #0077B6; /* Primary Blue */
+    color: white;
+    text-align: center;
+    padding: 10px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.2s;
+    font-size: 0.95em;
+    font-weight: 600;
+}
+
+.button:hover {
+    background-color: #005a8c; 
+}

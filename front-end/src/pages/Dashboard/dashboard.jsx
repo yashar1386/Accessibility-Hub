@@ -1,4 +1,6 @@
 import React from "react";
+// Import Link component for navigation
+import { Link } from "react-router-dom"; 
 import "./dashboard.css";
 import { useAuthContext } from "../../context/AuthContext";
 
@@ -21,12 +23,13 @@ const Dashboard = () => {
       </header>
 
       
+      {/* Updated Navigation using Link components */}
       <nav className="subnav">
-        <button className="active">Dashboard</button>
-        <button>Learn</button>
-        <button>Analysis</button>
-        <button>Plan</button>
-        <button>Checklist</button>
+        <Link to="/dashboard" className="active">Dashboard</Link>
+        <Link to="/learn">Learn</Link>
+        <Link to="/analysis">Analysis</Link>
+        <Link to="/plan">Plan</Link>
+        <Link to="/checklist">Checklist</Link>
       </nav>
 
       
@@ -85,14 +88,16 @@ const Dashboard = () => {
             <h4>Narrow Doorways</h4>
             <p>Main entrance below 32 inches wide</p>
             <p className="severity red">High Severity • 8 reports</p>
-            <button className="primary-btn">Add to Plan</button>
+            {/* Link to Planning page */}
+            <Link to="/plan" className="primary-btn">Add to Plan</Link> 
           </div>
 
           <div className="issue">
             <h4>No Braille Menus</h4>
             <p>Missing accessible menu formats</p>
             <p className="severity yellow">Medium Severity • 5 reports</p>
-            <button className="primary-btn">Add to Plan</button>
+            {/* Link to Planning page */}
+            <Link to="/plan" className="primary-btn">Add to Plan</Link>
           </div>
         </div>
       </section>
@@ -103,9 +108,9 @@ const Dashboard = () => {
         
         <div className="quick-card">
           <h3>QUICK ACTIONS</h3>
-          <button className="secondary-btn"> Complete Checklist</button>
-          <button className="secondary-btn"> Create Improvement Plan</button>
-          <button className="secondary-btn"> View Learning Resources</button>
+          <Link to="/checklist" className="secondary-btn"> Complete Checklist</Link>
+          <Link to="/plan" className="secondary-btn"> Create Improvement Plan</Link>
+          <Link to="/learn" className="secondary-btn"> View Learning Resources</Link>
           <button className="secondary-btn"> Generate Report</button>
         </div>
 

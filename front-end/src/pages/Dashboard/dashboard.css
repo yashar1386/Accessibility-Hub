@@ -2,12 +2,11 @@
   --bg: #F5F7FA;
   --white: #ffffff;
 
-  --primary-blue: #0077B6;
-  --dark: #1E272E;
+  --primary-blue: #0077B6; /* Primary Color: Trust */
+  --dark: #1E272E; /* High Contrast Text */
   --alert-red: #D63E31;
   --warning-yellow: #F4C542;
-
-  --green: #2ecc71;
+  --green: #2ecc71; /* Secondary Color: Success/Growth */
 }
 
 .dashboard-container {
@@ -47,13 +46,17 @@
   justify-content: center;
 }
 
-.subnav button {
+/* --- FIX: Target both button and anchor (Link) tags --- */
+.subnav button, .subnav a {
   background: transparent;
   border: none;
   padding: 0.5rem 0.75rem;
   font-size: 0.9rem;
   cursor: pointer;
   white-space: nowrap;
+  /* Crucial for Link tags */
+  text-decoration: none; 
+  color: inherit; 
 }
 
 .subnav .active {
@@ -201,6 +204,7 @@
   color: var(--warning-yellow);
 }
 
+/* --- FIX: Ensure primary-btn styles work on Link tags --- */
 .primary-btn {
   margin-top: 0.5rem;
   padding: 0.6rem 1rem;
@@ -210,6 +214,11 @@
   border-radius: 6px;
   cursor: pointer;
   width: 100%;
+  
+  /* Added for Link component consistency */
+  text-decoration: none; 
+  text-align: center;
+  display: block; 
 }
 
 /* Bottom Grid */
@@ -226,6 +235,7 @@
   border-radius: 10px;
 }
 
+/* --- FIX: Ensure secondary-btn styles work on Link tags --- */
 .secondary-btn {
   display: block;
   width: 100%;
@@ -235,6 +245,11 @@
   background: transparent;
   border-radius: 6px;
   cursor: pointer;
+  
+  /* Added for Link component consistency */
+  text-decoration: none;
+  text-align: center;
+  color: var(--primary-blue);
 }
 
 /* Activity card text */
@@ -309,7 +324,8 @@
     margin: 0 auto;
   }
   
-  .subnav button {
+  /* Applying styles to both button and link */
+  .subnav button, .subnav a {
     padding: 0.5rem 1rem;
     font-size: 0.95rem;
   }
@@ -348,7 +364,8 @@
     font-size: 1.5rem;
   }
   
-  .subnav button {
+  /* Applying styles to both button and link */
+  .subnav button, .subnav a {
     padding: 0.4rem 0.6rem;
     font-size: 0.8rem;
   }
