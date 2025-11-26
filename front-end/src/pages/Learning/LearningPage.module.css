@@ -1,4 +1,6 @@
+/* front-end/src/pages/Learning/LearningPage.module.css */
 
+/* Define CSS variables based on your dashboard.css and color scheme for consistency */
 :root {
   --bg: #F5F7FA;
   --primary-blue: #0077B6;
@@ -54,7 +56,6 @@
     background-color: #00a082;
 }
 
-
 /* --- Card Grid View Styles --- */
 .resourceGrid {
     display: grid;
@@ -73,8 +74,84 @@
 }
 
 
-@media (max-width: 768px) {
-    .container {
-        padding: 15px;
-    }
+/* --- Management Table Styles (CUD View) --- */
+
+.managementContainer {
+    padding-top: 20px;
+}
+
+.managementHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.managementTitle {
+    color: var(--dark);
+    font-size: 1.5em;
+    margin: 0;
+}
+
+.managementActions {
+    display: flex;
+    gap: 15px;
+}
+
+.switchButton {
+    background: #f0f0f0;
+    color: var(--dark);
+    border: 1px solid #ccc;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.2s;
+}
+
+.createButton {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+/* Table Styles */
+.resourceTable {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--white);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    overflow: hidden; 
+}
+
+.resourceTable th, .resourceTable td {
+    border: 1px solid #ddd;
+    padding: 12px 15px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+/* Action Buttons in Table */
+.actionButton {
+    padding: 6px 10px;
+    margin-right: 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85em;
+    border: 1px solid var(--primary-blue);
+    background-color: var(--white);
+    color: var(--primary-blue);
+    text-decoration: none; 
+    display: inline-block;
+}
+
+.deleteButton {
+    border-color: var(--alert-red);
+    color: var(--alert-red);
 }

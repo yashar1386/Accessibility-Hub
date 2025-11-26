@@ -1,13 +1,15 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useResourceManagement } from '../../hooks/useResourceManagement';
-import styles from './LearningPage.module.css'; 
 import ResourceCard from '../../components/ResourceCard';
 import ResourceFilterBar from '../../components/ResourceFilterBar';
-import { MockResources } from '../../utils/MockResources';
+import ResourceForm from '../../components/ResourceForm';
+
+// CRITICAL: Import the styles object from the module file
+import styles from './LearningPage.module.css'; 
 
 const LearningPage = () => {
-    
+    // 1. Fetch data and CUD actions from the custom hook
     const { 
         allResources, 
         addResource, 
@@ -15,7 +17,7 @@ const LearningPage = () => {
         removeResource 
     } = useResourceManagement();
     
-    // State to manage the view mode: 'cards' (default), 'table', or 'form'
+    // UI state to control the active view: 'cards', 'table', or 'form'
     const [viewMode, setViewMode] = useState('cards'); 
     const [resourceToEdit, setResourceToEdit] = useState(null); 
 
@@ -31,9 +33,9 @@ const LearningPage = () => {
         setFilters(prev => ({ ...prev, [name]: value }));
     };
 
+    // Memoized filtering logic
     const visibleResources = useMemo(() => {
-        let result = allResources || [];
-
+        let result = allResources || []; 
         if (filters.searchQuery) {
             const query = filters.searchQuery.toLowerCase();
             result = result.filter(r => 
@@ -41,86 +43,90 @@ const LearningPage = () => {
                 r.description.toLowerCase().includes(query)
             );
         }
-
-        if (filters.businessType) {
-            result = result.filter(r => r.businessType === filters.businessType);
-        }
-        
-        if (filters.contentType) {
-            result = result.filter(r => r.type === filters.contentType);
-        }
-
-        if (filters.issueCategory) {
-            result = result.filter(r => r.issue === filters.issueCategory);
-        }
+        if (filters.businessType) { result = result.filter(r => r.businessType === filters.businessType); }
+        if (filters.contentType) { result = result.filter(r => r.type === filters.contentType); }
+        if (filters.issueCategory) { result = result.filter(r => r.issue === filters.issueCategory); }
         
         return result;
-    }, [allResources, filters]); 
+    }, [allResources, filters]);
 
-    // Add missing function definitions
+
+    // --- CUD Action Handlers ---
+
+    const handleFormSubmit = (formData) => {
+        if (resourceToEdit) {
+            editResource(formData.id, formData);
+        } else {
+            addResource(formData);
+        }
+        setViewMode('table'); 
+        setResourceToEdit(null);
+    };
+
     const handleResourceDelete = (id) => {
-        removeResource(id);
+        if (window.confirm('Are you absolutely sure you want to delete this resource? This is permanent.')) { 
+             removeResource(id);
+        }
     };
 
-    const renderResourceForm = () => {
-        
-        return (
-            <div>
-                <h2>Resource Form</h2>
-                {/* Form content goes here */}
-                <button onClick={() => setViewMode('table')}>Back to Table</button>
-            </div>
-        );
-    };
+    // --- RENDER FUNCTION COMPONENTS ---
+    
+    const renderResourceForm = () => (
+        <ResourceForm
+            resourceToEdit={resourceToEdit}
+            onSubmit={handleFormSubmit}
+            onCancel={() => setViewMode('table')}
+        />
+    );
 
-    const renderManagementTable = () => {
-        return (
-            <div>
-                <div className={styles.tableHeader}>
-                    <button onClick={() => setViewMode('cards')} className={styles.backButton}>
-                        &larr; Back to Resources
+    const renderManagementTable = () => (
+        <div className={styles.managementContainer}>
+            <header className={styles.managementHeader}>
+                <h2 className={styles.managementTitle}>Resource Management (CUD Demo)</h2>
+                <div className={styles.managementActions}>
+                    <button onClick={() => setViewMode('cards')} className={styles.switchButton}>
+                        &larr; Back to Public View
                     </button>
-                    <button onClick={() => { setResourceToEdit(null); setViewMode('form'); }} className={styles.addButton}>
-                        Add New Resource
+                    <button onClick={() => { setResourceToEdit(null); setViewMode('form'); }} className={styles.createButton}>
+                        + Create New Resource
                     </button>
                 </div>
-                
-                <table className={styles.resourceTable}>
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Title</th>
-                            <th>Type</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {(allResources || []).map((resource) => (
-                            <tr key={resource.id}>
-                                <td>{resource.id}</td>
-                                <td>{resource.title}</td>
-                                <td>{resource.type}</td>
-                                <td>
-                                    <button onClick={() => { setResourceToEdit(resource); setViewMode('form'); }} className={styles.actionButton}>
-                                        Edit
-                                    </button>
-                                    <button onClick={() => handleResourceDelete(resource.id)} className={`${styles.actionButton} ${styles.deleteButton}`}>
-                                        Delete
-                                    </button>
-                                    <Link to={`/resource/${resource.id}`} className={styles.actionButton} style={{ marginLeft: '10px' }}>View</Link>
-                                </td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-                {(!allResources || allResources.length === 0) && (
-                    <p className={styles.emptyMessage}>No resources found. Time to add some helpful guides!</p>
-                )}
-            </div>
-        );
-    };
+            </header>
 
-    // Renders the default Public Cards View (R)
+            <table className={styles.resourceTable}>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Type</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {(allResources || []).map((resource) => (
+                        <tr key={resource.id}>
+                            <td>{resource.id}</td>
+                            <td>{resource.title}</td>
+                            <td>{resource.type}</td>
+                            <td>
+                                <button onClick={() => { setResourceToEdit(resource); setViewMode('form'); }} className={styles.actionButton}>
+                                    Edit
+                                </button>
+                                <button onClick={() => handleResourceDelete(resource.id)} className={`${styles.actionButton} ${styles.deleteButton}`}>
+                                    Delete
+                                </button>
+                                <Link to={`/resource/${resource.id}`} className={styles.actionButton} style={{ marginLeft: '10px', textDecoration: 'none' }}>View</Link>
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+            {(!allResources || allResources.length === 0) && (
+                <p className={styles.emptyMessage}>No resources found. Time to add some helpful guides!</p>
+            )}
+        </div>
+    );
+    
     const renderPublicCards = () => (
         <>
             <ResourceFilterBar 
@@ -147,7 +153,7 @@ const LearningPage = () => {
                 <h1 className={styles.title}>Learning Resources Library 📚</h1>
                 <div className={styles.headerActions}>
                     <p className={styles.subtitle}>Find guides, videos, and blueprints to improve accessibility.</p>
-                    {/* Toggle button to switch to Admin/CUD Mode */}
+                    {/* Toggle button always visible to switch to Admin/CUD Mode when viewing cards */}
                     {viewMode === 'cards' && (
                         <button onClick={() => setViewMode('table')} className={styles.cudToggle}>
                             Manage Resources (CUD Demo) &rarr;
