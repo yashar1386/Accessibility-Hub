@@ -1,5 +1,3 @@
-// front-end/src/utils/MockResources.js
-
 export const MockResources = [
     {
         id: 1,
