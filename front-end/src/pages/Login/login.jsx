@@ -8,15 +8,15 @@ function LoginPage() {
 
 const navigate = useNavigate();
 
- // Add this simple function
+
   const goToDemo = () => {
     navigate('/dashboard');
   };
 
 
-// onSuccess could be wired to context or navigation
+
 const handleSuccess = (payload) => {
-// placeholder: in real app store token & redirect
+
 console.log('Login success', payload);
 };
 
@@ -31,7 +31,7 @@ return (
 <LoginForm onSuccess={handleSuccess} />
 
 
-  {/* Simple demo button */}
+  
         <button 
           onClick={goToDemo}
           style={{

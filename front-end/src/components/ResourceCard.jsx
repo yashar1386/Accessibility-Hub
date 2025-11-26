@@ -1,21 +1,19 @@
-// front-end/src/components/ResourceCard.jsx
-
 import React from 'react';
 import styles from './ResourceCard.module.css';
 import { Link } from 'react-router-dom';
 
 const ResourceCard = ({ resource }) => {
-    // Determine tag style based on content type, using our color scheme (Secondary Green/Primary Blue)
+    // Determine tag style based on content type
     const getTagClass = (type) => {
         switch (type) {
             case 'Video':
-                return styles.tagVideo; // Secondary Green
+                return styles.tagVideo; 
             case 'Blueprint':
-                return styles.tagBlueprint; // Darker/Contrast
+                return styles.tagBlueprint; 
             case 'Case Study':
-                return styles.tagCaseStudy; // Primary Blue (subtle)
+                return styles.tagCaseStudy; 
             default:
-                return styles.tagGuide; // Default/Guide
+                return styles.tagGuide; 
         }
     };
 

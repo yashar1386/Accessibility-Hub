@@ -1,5 +1,3 @@
-// front-end/src/components/ResourceFilterBar.jsx
-
 import React from 'react';
 import styles from './ResourceFilterBar.module.css';
 import { filterOptions } from '../utils/MockResources'; 

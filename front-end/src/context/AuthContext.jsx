@@ -9,7 +9,7 @@ export const AuthProvider = ({ children }) => {
   const login = async (email) => {
     setLoading(true);
 
-    // Simulate loading delay so your demo looks realistic
+    // Simulate loading delay 
     await new Promise((res) => setTimeout(res, 1000));
 
     setUser({ email });

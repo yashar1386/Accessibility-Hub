@@ -33,7 +33,7 @@ function App() {
             }
           />
           <Route
-            path="/resource/:resourceId" // <--- Dynamic route to fetch specific resource
+            path="/resource/:resourceId" 
             element={
               <ProtectedRoute>
                 <ResourceDetailPage />

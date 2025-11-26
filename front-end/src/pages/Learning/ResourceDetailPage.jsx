@@ -1,22 +1,21 @@
-// front-end/src/pages/Learning/ResourceDetailPage.jsx
 
 import React from 'react';
 import { useParams } from 'react-router-dom';
 import { MockResources } from '../../utils/MockResources'; 
-// Note: In a real app, you would fetch the data from the backend using the ID.
+
 
 const ResourceDetailPage = () => {
-    // Get the dynamic ID from the URL
+  
     const { resourceId } = useParams();
 
-    // Use the ID to find the resource (for frontend testing)
+    
     const resource = MockResources.find(r => r.id === parseInt(resourceId));
 
     if (!resource) {
         return <h1>Resource Not Found</h1>;
     }
 
-    // Determine content display (in a real app, this would embed a video player or load a large article)
+    
     const contentPlaceholder = (resource.type === 'Video') 
         ? "Video Player Placeholder" 
         : `Full ${resource.type} Content Here`;

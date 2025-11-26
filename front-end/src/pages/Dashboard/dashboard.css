@@ -2,11 +2,11 @@
   --bg: #F5F7FA;
   --white: #ffffff;
 
-  --primary-blue: #0077B6; /* Primary Color: Trust */
-  --dark: #1E272E; /* High Contrast Text */
+  --primary-blue: #0077B6; 
+  --dark: #1E272E; 
   --alert-red: #D63E31;
   --warning-yellow: #F4C542;
-  --green: #2ecc71; /* Secondary Color: Success/Growth */
+  --green: #2ecc71; 
 }
 
 .dashboard-container {
@@ -14,10 +14,10 @@
   padding: 1rem;
   min-height: 100vh;
   font-family: sans-serif;
-  overflow-x: hidden; /* Prevent horizontal scroll */
+  overflow-x: hidden; 
 }
 
-/* Header */
+
 .dashboard-header {
   display: flex;
   flex-direction: column;
@@ -37,7 +37,7 @@
   text-align: center;
 }
 
-/* Navigation */
+
 .subnav {
   display: flex;
   gap: 0.5rem;
@@ -46,7 +46,7 @@
   justify-content: center;
 }
 
-/* --- FIX: Target both button and anchor (Link) tags --- */
+
 .subnav button, .subnav a {
   background: transparent;
   border: none;
@@ -54,7 +54,6 @@
   font-size: 0.9rem;
   cursor: pointer;
   white-space: nowrap;
-  /* Crucial for Link tags */
   text-decoration: none; 
   color: inherit; 
 }
@@ -64,7 +63,7 @@
   font-weight: bold;
 }
 
-/* Welcome Section */
+
 .welcome-section {
   margin-bottom: 1.5rem;
   text-align: center;
@@ -74,7 +73,7 @@
   margin-bottom: 0.5rem;
 }
 
-/* Metrics Grid */
+
 .metric-row {
   display: grid;
   grid-template-columns: 1fr;
@@ -124,7 +123,7 @@
   color: var(--warning-yellow);
 }
 
-/* Main Grid */
+
 .main-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -132,7 +131,7 @@
   margin-bottom: 2rem;
 }
 
-/* Progress Card */
+
 .progress-card {
   background: var(--white);
   padding: 1.5rem;
@@ -152,7 +151,7 @@
   width: 30px;
   background: var(--primary-blue);
   border-radius: 4px;
-  min-height: 10px; /* Ensure bars are always visible */
+  min-height: 10px;
 }
 
 .h-20 { height: 20%; }
@@ -177,7 +176,7 @@
   min-width: 40px;
 }
 
-/* Common Issues */
+
 .common-issues-card {
   background: var(--white);
   padding: 1.5rem;
@@ -204,7 +203,7 @@
   color: var(--warning-yellow);
 }
 
-/* --- FIX: Ensure primary-btn styles work on Link tags --- */
+
 .primary-btn {
   margin-top: 0.5rem;
   padding: 0.6rem 1rem;
@@ -215,27 +214,27 @@
   cursor: pointer;
   width: 100%;
   
-  /* Added for Link component consistency */
+  
   text-decoration: none; 
   text-align: center;
   display: block; 
 }
 
-/* Bottom Grid */
+
 .bottom-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
 }
 
-/* Quick Actions & Activity */
+
 .quick-card, .activity-card {
   background: var(--white);
   padding: 1.5rem;
   border-radius: 10px;
 }
 
-/* --- FIX: Ensure secondary-btn styles work on Link tags --- */
+
 .secondary-btn {
   display: block;
   width: 100%;
@@ -246,13 +245,13 @@
   border-radius: 6px;
   cursor: pointer;
   
-  /* Added for Link component consistency */
+  
   text-decoration: none;
   text-align: center;
   color: var(--primary-blue);
 }
 
-/* Activity card text */
+
 .activity-card p {
   margin-bottom: 0.75rem;
   padding: 0.5rem;
@@ -260,7 +259,6 @@
   background: var(--bg);
 }
 
-/* Logout button in welcome section */
 .welcome-section button {
   padding: 0.75rem 1.5rem;
   background: var(--alert-red);
@@ -324,7 +322,7 @@
     margin: 0 auto;
   }
   
-  /* Applying styles to both button and link */
+  
   .subnav button, .subnav a {
     padding: 0.5rem 1rem;
     font-size: 0.95rem;
@@ -364,7 +362,7 @@
     font-size: 1.5rem;
   }
   
-  /* Applying styles to both button and link */
+  
   .subnav button, .subnav a {
     padding: 0.4rem 0.6rem;
     font-size: 0.8rem;

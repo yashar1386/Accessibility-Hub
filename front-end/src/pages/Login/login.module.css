@@ -16,7 +16,7 @@
   width: 100%;
   max-width: 400px;
   box-shadow: 0 4px 10px rgba(16,24,40,0.04);
-  order: 1; /* Ensure card comes first on mobile */
+  order: 1; 
 }
 
 .brand {
@@ -64,10 +64,10 @@
   gap: 1rem;
   width: 100%;
   max-width: 400px;
-  order: 2; /* Features come after login card on mobile */
+  order: 2; 
 }
 
-/* Features styling (assuming this is for LoginFeatures) */
+
 .features {
   display: flex;
   flex-direction: column;
@@ -95,7 +95,7 @@
   line-height: 1.4;
 }
 
-/* Tablet Styles */
+
 @media (min-width: 768px) {
   .loginContainer {
     padding: 2rem;
@@ -136,14 +136,14 @@
   .loginCard {
     max-width: 640px;
     padding: 2.5rem;
-    order: unset; /* Reset order for desktop */
-    justify-self: end; /* Align to the right side of the grid cell */
+    order: unset; 
+    justify-self: end; 
   }
   
   .rightColumn {
     max-width: 360px;
-    order: unset; /* Reset order for desktop */
-    justify-self: start; /* Align to the left side of the grid cell */
+    order: unset; 
+    justify-self: start; 
   }
   
   .brand {
@@ -200,7 +200,6 @@
   }
 }
 
-/* High contrast support for accessibility */
 @media (prefers-contrast: high) {
   .loginCard,
   .featureCard {
@@ -213,14 +212,13 @@
   }
 }
 
-/* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   .createAccountButton {
     transition: none;
   }
 }
 
-/* Ensure form elements are responsive */
+
 .form {
   width: 100%;
 }
