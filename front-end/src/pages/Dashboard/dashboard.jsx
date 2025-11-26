@@ -1,5 +1,4 @@
 import React from "react";
-// Import Link component for navigation
 import { Link } from "react-router-dom"; 
 import "./dashboard.css";
 import { useAuthContext } from "../../context/AuthContext";
@@ -23,7 +22,7 @@ const Dashboard = () => {
       </header>
 
       
-      {/* Updated Navigation using Link components */}
+     
       <nav className="subnav">
         <Link to="/dashboard" className="active">Dashboard</Link>
         <Link to="/learn">Learn</Link>
@@ -67,7 +66,6 @@ const Dashboard = () => {
         <div className="progress-card">
           <h3>PROGRESS OVER TIME</h3>
           <div className="fake-chart">
-            {/* CSS-based graph bars */}
             <div className="chart-bar h-20"></div>
             <div className="chart-bar h-40"></div>
             <div className="chart-bar h-60"></div>
@@ -88,7 +86,7 @@ const Dashboard = () => {
             <h4>Narrow Doorways</h4>
             <p>Main entrance below 32 inches wide</p>
             <p className="severity red">High Severity • 8 reports</p>
-            {/* Link to Planning page */}
+            
             <Link to="/plan" className="primary-btn">Add to Plan</Link> 
           </div>
 
@@ -96,7 +94,6 @@ const Dashboard = () => {
             <h4>No Braille Menus</h4>
             <p>Missing accessible menu formats</p>
             <p className="severity yellow">Medium Severity • 5 reports</p>
-            {/* Link to Planning page */}
             <Link to="/plan" className="primary-btn">Add to Plan</Link>
           </div>
         </div>
