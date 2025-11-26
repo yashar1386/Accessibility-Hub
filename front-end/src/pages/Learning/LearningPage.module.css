@@ -2,7 +2,10 @@
 :root {
   --bg: #F5F7FA;
   --primary-blue: #0077B6;
+  --secondary-green: #00B894;
   --dark: #1E272E;
+  --alert-red: #D63E31;
+  --white: #ffffff;
 }
 
 .container {
@@ -27,6 +30,32 @@
     margin-top: 5px;
 }
 
+.headerActions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px; 
+}
+
+/* --- Toggle Button (CUD Demo Switch) --- */
+.cudToggle {
+    background-color: var(--secondary-green); 
+    color: var(--dark); 
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9em;
+    transition: background-color 0.2s;
+}
+
+.cudToggle:hover {
+    background-color: #00a082;
+}
+
+
+/* --- Card Grid View Styles --- */
 .resourceGrid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
