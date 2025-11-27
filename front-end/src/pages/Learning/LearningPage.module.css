@@ -3,12 +3,14 @@
 /* Define CSS variables based on your dashboard.css and color scheme for consistency */
 :root {
   --bg: #F5F7FA;
+  --white: #ffffff;
   --primary-blue: #0077B6;
   --secondary-green: #00B894;
   --dark: #1E272E;
   --alert-red: #D63E31;
-  --white: #ffffff;
 }
+
+/* --- General Container and Header --- */
 
 .container {
     padding: 30px;
@@ -30,6 +32,7 @@
 .subtitle {
     color: #666;
     margin-top: 5px;
+    font-size: 0.95em;
 }
 
 .headerActions {
@@ -39,7 +42,7 @@
     margin-top: 15px; 
 }
 
-/* --- Toggle Button (CUD Demo Switch) --- */
+/* --- Toggle Button --- */
 .cudToggle {
     background-color: var(--secondary-green); 
     color: var(--dark); 
@@ -54,7 +57,9 @@
 
 .cudToggle:hover {
     background-color: #00a082;
+    color: white; 
 }
+
 
 /* --- Card Grid View Styles --- */
 .resourceGrid {
@@ -74,7 +79,9 @@
 }
 
 
-/* --- Management Table Styles (CUD View) --- */
+/* -------------------------------------------
+   --- RESOURCE MANAGEMENT TABLE (CUD VIEW) ---
+   ------------------------------------------- */
 
 .managementContainer {
     padding-top: 20px;
@@ -84,7 +91,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
 .managementTitle {
@@ -95,63 +102,150 @@
 
 .managementActions {
     display: flex;
-    gap: 15px;
+    gap: 10px; 
 }
 
+/* Back Button */
 .switchButton {
     background: #f0f0f0;
     color: var(--dark);
     border: 1px solid #ccc;
-    padding: 8px 15px;
+    padding: 8px 12px;
     border-radius: 6px;
     cursor: pointer;
     font-size: 0.9em;
     transition: background-color 0.2s;
 }
+.switchButton:hover {
+    background-color: #ddd;
+}
 
+/* Create Button */
 .createButton {
     background-color: var(--primary-blue);
     color: var(--white);
     border: none;
-    padding: 10px 20px;
+    padding: 10px 15px;
     border-radius: 6px;
     cursor: pointer;
     font-weight: 600;
     transition: background-color 0.2s;
 }
+.createButton:hover {
+    background-color: #005a8c;
+}
+
 
 /* Table Styles */
 .resourceTable {
     width: 100%;
     border-collapse: collapse;
     background-color: var(--white);
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* Softer shadow */
     border-radius: 8px;
     overflow: hidden; 
 }
 
 .resourceTable th, .resourceTable td {
-    border: 1px solid #ddd;
-    padding: 12px 15px;
+    border: 1px solid #eee; /* Lighter borders */
+    padding: 14px 20px; /* Increased padding */
     text-align: left;
     vertical-align: middle;
 }
 
-/* Action Buttons in Table */
+.resourceTable th {
+    background-color: #eef2f7; 
+    color: var(--dark);
+    font-weight: 700;
+    font-size: 0.95em;
+    text-transform: uppercase;
+}
+
+.resourceTable td {
+    color: var(--dark);
+}
+
+.resourceTable tr:nth-child(even) {
+    background-color: #f9f9fb; 
+}
+
+
+/* Table Action Buttons Container (to handle alignment) */
+.actionButtonsContainer {
+    display: flex;
+    gap: 8px; /* Consistent small gap */
+    align-items: center;
+}
+
+/* Table Action Buttons */
 .actionButton {
     padding: 6px 10px;
-    margin-right: 5px;
     border-radius: 4px;
     cursor: pointer;
     font-size: 0.85em;
-    border: 1px solid var(--primary-blue);
-    background-color: var(--white);
-    color: var(--primary-blue);
-    text-decoration: none; 
+    font-weight: 500;
+    transition: background-color 0.1s;
+    text-decoration: none;
     display: inline-block;
+    text-align: center;
 }
 
+/* Edit Button */
+.actionButton:not(.deleteButton):not(.viewLink) { 
+    border: 1px solid var(--primary-blue);
+    background-color: white;
+    color: var(--primary-blue);
+}
+.actionButton:not(.deleteButton):not(.viewLink):hover {
+    background-color: rgba(0, 119, 182, 0.1);
+}
+
+/* Delete Button */
 .deleteButton {
-    border-color: var(--alert-red);
+    border: 1px solid var(--alert-red);
+    background-color: white;
     color: var(--alert-red);
+}
+.deleteButton:hover {
+    background-color: rgba(214, 62, 49, 0.1);
+}
+
+/* View Link */
+.viewLink {
+    color: var(--primary-blue);
+    padding: 6px 0;
+}
+.viewLink:hover {
+    text-decoration: underline;
+}
+
+
+/* --- Responsive Adjustments --- */
+
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    .managementHeader {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .managementActions {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .switchButton, .createButton {
+        flex: 1; 
+        text-align: center;
+    }
+    
+    .resourceTable {
+        font-size: 0.9em;
+        display: block;
+        overflow-x: auto; 
+    }
 }

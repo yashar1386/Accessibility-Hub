@@ -15,7 +15,7 @@ export const MockResources = [
         title: "Staff Training: Serving Deaf Customers",
         type: "Video",
         issue: "Customer Service",
-        businessType: "Restaurant",
+        businessBase: "Restaurant",
         description: "Video series covering basic etiquette, communication tips, and T-coil system use for front-line staff.",
         longContent: "",
         contentLink: "https://youtube.com/watch?v=staff-training-video"
@@ -50,11 +50,40 @@ export const MockResources = [
         longContent: "",
         contentLink: "/assets/case-studies/restaurant-roi.pdf"
     },
+    {
+        id: 6,
+        title: "Staff Accessibility Knowledge Check",
+        type: "Quiz", // <-- NEW TYPE
+        issue: "Customer Service",
+        businessType: "Restaurant",
+        description: "Test your team's knowledge on basic customer interaction and facility standards.",
+        // NEW QUIZ STRUCTURE:
+        quizData: [ 
+            {
+                question: "What is the minimum required clear width for an accessible doorway?",
+                options: ["28 inches", "30 inches", "32 inches", "36 inches"],
+                correctAnswerIndex: 2, // 32 inches
+            },
+            {
+                question: "If a customer is visually impaired, how should you guide them to a table?",
+                options: [
+                    "Grab their arm and pull lightly.", 
+                    "Allow them to hold your elbow (sighted guide technique).", 
+                    "Point and verbally direct them.",
+                    "Ask them to wait until another staff member is free."
+                ],
+                correctAnswerIndex: 1, // Sighted guide technique
+            }
+        ],
+        longContent: "",
+        contentLink: ""
+    },
 ];
 
-// Data needed for the filter bar options (also exported)
+// Data needed for the filter bar options (must be exported for ResourceFilterBar to work)
 export const filterOptions = {
     businessTypes: ["Retail Store", "Restaurant", "Office", "Any"],
     issueCategories: ["Physical Entry", "Customer Service", "Digital Accessibility", "Restrooms", "Seating & Tables"],
-    contentTypes: ["Guide", "Video", "Blueprint", "Case Study"],
+    // ADD NEW TYPE HERE:
+    contentTypes: ["Guide", "Video", "Blueprint", "Case Study", "Quiz"],
 };

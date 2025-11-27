@@ -5,25 +5,73 @@ import { filterOptions } from '../utils/MockResources';
 // Form component for C (Create) and U (Update) operations
 const ResourceForm = ({ resourceToEdit, onSubmit, onCancel }) => {
     
-    // Set initial state based on whether we are editing or creating
-    const [formData, setFormData] = useState(resourceToEdit || {
+    // Define the initial default state for a NEW resource.
+    const defaultFormData = {
         title: '',
         description: '',
-        // Use 'url' for video/doc link OR 'content' for text articles
         contentLink: '', 
         longContent: '', 
+        quizData: [], // <-- ADD QUIZ DATA ARRAY
         type: filterOptions.contentTypes[0] || 'Guide',
         issue: filterOptions.issueCategories[0] || 'Physical Entry',
         businessType: filterOptions.businessTypes[0] || 'Any',
-    });
+    };
+    
+    // Set initial state: use resourceToEdit data if present, otherwise use defaults
+    const [formData, setFormData] = useState(resourceToEdit || defaultFormData);
 
     const isEdit = !!resourceToEdit;
 
-    // Handles changes for all standard input fields
+    // Handles changes for standard input fields
     const handleChange = (e) => {
         const { name, value } = e.target;
-        setFormData(prev => ({ ...prev, [name]: value }));
+        
+        if (name === 'type') {
+            // When switching types, clear dynamic content fields
+            setFormData(prev => ({ 
+                ...prev, 
+                [name]: value,
+                quizData: value === 'Quiz' ? prev.quizData || [{ question: '', options: ['', '', '', ''], correctAnswerIndex: 0 }] : [],
+                longContent: '',
+                contentLink: ''
+            }));
+        } else {
+            setFormData(prev => ({ ...prev, [name]: value }));
+        }
     };
+    
+    // --- Quiz Builder Handlers ---
+    
+    const handleAddQuestion = () => {
+        setFormData(prev => ({
+            ...prev,
+            quizData: [...(prev.quizData || []), { question: '', options: ['', '', '', ''], correctAnswerIndex: 0 }]
+        }));
+    };
+
+    const handleQuestionChange = (index, field, value) => {
+        const newQuizData = [...formData.quizData];
+        newQuizData[index][field] = value;
+        setFormData(prev => ({ ...prev, quizData: newQuizData }));
+    };
+
+    const handleOptionChange = (qIndex, oIndex, value) => {
+        const newQuizData = [...formData.quizData];
+        newQuizData[qIndex].options[oIndex] = value;
+        setFormData(prev => ({ ...prev, quizData: newQuizData }));
+    };
+    
+    const handleCorrectAnswerChange = (qIndex, index) => {
+         const newQuizData = [...formData.quizData];
+         newQuizData[qIndex].correctAnswerIndex = index;
+         setFormData(prev => ({ ...prev, quizData: newQuizData }));
+    };
+
+    const handleRemoveQuestion = (index) => {
+        const newQuizData = formData.quizData.filter((_, i) => i !== index);
+        setFormData(prev => ({ ...prev, quizData: newQuizData }));
+    };
+
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -33,6 +81,10 @@ const ResourceForm = ({ resourceToEdit, onSubmit, onCancel }) => {
              alert('Title and description are required.');
              return;
         }
+        if (formData.type === 'Quiz' && (!formData.quizData || formData.quizData.length === 0)) {
+            alert('Quiz type requires at least one question.');
+            return;
+        }
 
         onSubmit(formData);
     };
@@ -40,6 +92,7 @@ const ResourceForm = ({ resourceToEdit, onSubmit, onCancel }) => {
     // Logic to determine which dynamic field to show
     const isLinkRequired = formData.type === 'Video' || formData.type === 'Blueprint' || formData.type === 'Case Study';
     const isLongTextRequired = formData.type === 'Guide';
+    const isQuizRequired = formData.type === 'Quiz'; // <-- NEW CHECK
 
 
     return (
@@ -78,7 +131,7 @@ const ResourceForm = ({ resourceToEdit, onSubmit, onCancel }) => {
             
             {/* --- CONDITIONAL CONTENT INPUTS --- */}
             
-            {/* Input 1: For external links (Video, Blueprint, Case Study) */}
+            {/* 1. Link Input */}
             {isLinkRequired && (
                 <>
                     <label className={styles.label}>{formData.type} Link (URL or File Path)</label>
@@ -88,13 +141,13 @@ const ResourceForm = ({ resourceToEdit, onSubmit, onCancel }) => {
                         value={formData.contentLink} 
                         onChange={handleChange} 
                         className={styles.input} 
-                        placeholder="e.g., https://youtube.com/video-id OR /docs/blueprint-pdf.pdf"
+                        placeholder="e.g., https://youtube.com/video-id"
                         required 
                     />
                 </>
             )}
 
-            {/* Input 2: For direct text content (Guide) */}
+            {/* 2. Long Text Input */}
             {isLongTextRequired && (
                 <>
                     <label className={styles.label}>Guide Content (Full Article Text)</label>
@@ -108,6 +161,63 @@ const ResourceForm = ({ resourceToEdit, onSubmit, onCancel }) => {
                     />
                 </>
             )}
+
+            {/* 3. QUIZ BUILDER INPUT */}
+            {isQuizRequired && (
+                <div className={styles.quizBuilder}>
+                    <h3 className={styles.quizTitle}>Quiz Builder ({formData.quizData.length} Questions)</h3>
+                    
+                    {(formData.quizData || []).map((q, qIndex) => (
+                        <div key={qIndex} className={styles.questionCard}>
+                            <div className={styles.questionHeader}>
+                                <label className={styles.label}>Question {qIndex + 1}</label>
+                                <button type="button" onClick={() => handleRemoveQuestion(qIndex)} className={styles.removeQuestionBtn}>
+                                    Remove
+                                </button>
+                            </div>
+                            <input 
+                                type="text" 
+                                value={q.question}
+                                onChange={(e) => handleQuestionChange(qIndex, 'question', e.target.value)}
+                                className={styles.input}
+                                placeholder="e.g., What is the minimum width for a public corridor?"
+                                required
+                            />
+                            
+                            <h4 className={styles.optionsTitle}>Options (Select Correct Answer)</h4>
+                            
+                            {(q.options || []).map((option, oIndex) => (
+                                <div key={oIndex} className={styles.optionGroup}>
+                                    <input
+                                        type="radio"
+                                        name={`correct-${qIndex}`}
+                                        checked={q.correctAnswerIndex === oIndex}
+                                        onChange={() => handleCorrectAnswerChange(qIndex, oIndex)}
+                                        id={`q${qIndex}o${oIndex}`}
+                                        className={styles.radioInput}
+                                    />
+                                    <label htmlFor={`q${qIndex}o${oIndex}`} className={styles.optionLabel}>
+                                        Option {oIndex + 1}
+                                    </label>
+                                    <input
+                                        type="text"
+                                        value={option}
+                                        onChange={(e) => handleOptionChange(qIndex, oIndex, e.target.value)}
+                                        className={styles.optionInput}
+                                        placeholder={`Option ${oIndex + 1} text`}
+                                        required
+                                    />
+                                </div>
+                            ))}
+                        </div>
+                    ))}
+                    
+                    <button type="button" onClick={handleAddQuestion} className={styles.addQuestionBtn}>
+                        + Add Question
+                    </button>
+                </div>
+            )}
+
 
             {/* Standard Category Selectors */}
             <label className={styles.label}>Target Issue Category</label>
