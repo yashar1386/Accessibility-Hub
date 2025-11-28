@@ -2,6 +2,22 @@ import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { MockResources } from '../../utils/MockResources'; 
 
+// Helper function to extract YouTube ID and generate the embed URL
+const getYoutubeEmbedUrl = (url) => {
+    if (!url) return null;
+    
+    // Regular expression to find standard YouTube IDs (v= or embed/)
+    const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+    const match = url.match(regExp);
+
+    if (match && match[2].length === 11) {
+        // Return the secure embed format
+        return `https://www.youtube.com/embed/${match[2]}`;
+    }
+    return null;
+};
+
+
 const ResourceDetailPage = () => {
     // Get the dynamic ID from the URL
     const { resourceId } = useParams();
@@ -51,7 +67,6 @@ const ResourceDetailPage = () => {
             }
         });
         setScore(correctCount);
-        // Here you would integrate with the dashboard/backend
     };
 
     // --- RENDER LOGIC ---
@@ -130,22 +145,59 @@ const ResourceDetailPage = () => {
     );
 
     // This is the fallback content render
-    const renderDefaultContent = () => (
-        <div style={{ padding: '20px', borderLeft: '4px solid #00B894', background: '#f0fff7', marginTop: '30px' }}>
-            <h3 style={{ color: '#1E272E', marginTop: 0 }}>
-                {resource.type === 'Guide' ? 'Full Guide Content (Text)' : `${resource.type} Link/Reference`}
-            </h3>
-            <p style={{ whiteSpace: 'pre-wrap', fontFamily: resource.type === 'Guide' ? 'sans-serif' : 'monospace', background: resource.type !== 'Guide' ? '#e9f9f2' : 'transparent', padding: '10px', borderRadius: '4px' }}>
-                {resource.longContent || resource.contentLink || 'Content link not provided. See description for summary.'}
-            </p>
-            
-            {resource.contentLink && (
-                <a href={resource.contentLink} target="_blank" rel="noopener noreferrer" style={{ color: '#0077B6', fontWeight: 'bold' }}>
-                    {resource.type === 'Video' ? 'Watch Video' : 'View Document'}
-                </a>
-            )}
-        </div>
-    );
+    const renderDefaultContent = () => {
+        const isVideo = resource.type === 'Video';
+        // Attempt to get the embed URL if it's a video
+        const embedUrl = isVideo ? getYoutubeEmbedUrl(resource.contentLink) : null;
+        const isDocument = resource.type === 'Blueprint' || resource.type === 'Case Study';
+        const contentLabel = isVideo ? 'Video Training' : resource.type === 'Guide' ? 'Full Guide Content' : `${resource.type} Link/Reference`;
+        const mainContent = resource.longContent || resource.contentLink || 'Content link not provided. See description for summary.';
+
+        return (
+            <div style={{ padding: '20px', borderLeft: '4px solid #00B894', background: '#f0fff7', marginTop: '30px', borderRadius: '4px' }}>
+                <h3 style={{ color: '#1E272E', marginTop: 0 }}>{contentLabel}</h3>
+                
+                {/* --- VIDEO EMBED LOGIC (Using inline responsive styles) --- */}
+                {embedUrl ? (
+                    <div 
+                        style={{ 
+                            overflow: 'hidden', 
+                            paddingBottom: '56.25%', /* 16:9 Aspect Ratio */
+                            position: 'relative', 
+                            height: 0, 
+                            marginTop: '20px', 
+                            borderRadius: '6px',
+                            boxShadow: '0 4px 10px rgba(0, 0, 0, 0.2)'
+                        }}
+                    >
+                        <iframe 
+                            width="100%" 
+                            height="100%" 
+                            src={embedUrl} 
+                            frameBorder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowFullScreen
+                            title={resource.title}
+                            style={{ position: 'absolute', top: 0, left: 0 }}
+                        ></iframe>
+                    </div>
+                ) : (
+                    // --- DEFAULT TEXT/DOCUMENT LINK ---
+                    <>
+                        <p style={{ whiteSpace: 'pre-wrap', fontFamily: resource.type === 'Guide' ? 'sans-serif' : 'monospace', background: resource.type !== 'Guide' ? '#e9f9f2' : 'transparent', padding: '10px', borderRadius: '4px' }}>
+                            {mainContent}
+                        </p>
+                        
+                        {(isDocument || isVideo) && resource.contentLink && (
+                            <a href={resource.contentLink} target="_blank" rel="noopener noreferrer" style={{ color: '#0077B6', fontWeight: 'bold' }}>
+                                {isVideo ? 'Watch on YouTube (External)' : 'View Document'}
+                            </a>
+                        )}
+                    </>
+                )}
+            </div>
+        );
+    };
     
     return (
         <div style={{ padding: '30px', maxWidth: '1000px', margin: '0 auto' }}>

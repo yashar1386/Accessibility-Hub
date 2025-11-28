@@ -1,7 +1,6 @@
-/* front-end/src/components/ResourceForm.module.css */
 
 :root {
-    /* Assuming variables are defined globally or pulled from a common file */
+    
     --primary-blue: #0077B6;
     --secondary-green: #00B894;
     --dark: #1E272E;
@@ -11,12 +10,12 @@
 
 .form {
     background-color: var(--white);
-    padding: 35px; /* Increased padding */
+    padding: 35px; 
     border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Improved shadow */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
     display: flex;
     flex-direction: column;
-    gap: 18px; /* Consistent spacing */
+    gap: 18px; 
     max-width: 750px;
     margin: 30px auto;
 }
@@ -36,7 +35,7 @@
 }
 
 .input, .textarea, .select {
-    padding: 12px 15px; /* Increased padding for better touch targets */
+    padding: 12px 15px; 
     border: 1px solid #ccc;
     border-radius: 6px;
     font-size: 1em;
@@ -92,9 +91,6 @@
     background-color: #ddd;
 }
 
-/* -------------------------------------------
-   --- QUIZ BUILDER STYLES (Improved Layout) ---
-   ------------------------------------------- */
 
 .quizBuilder {
     border: 2px solid #e0e0e0;
@@ -149,30 +145,30 @@
     text-transform: uppercase;
 }
 
-/* --- FIX: Options Group Layout --- */
+
 .optionGroup {
-    display: flex; /* Use flexbox for easier horizontal alignment */
+    display: flex; 
     align-items: center;
-    gap: 15px; /* Increased gap */
-    margin-bottom: 12px; /* Increased bottom margin */
+    gap: 15px; 
+    margin-bottom: 12px;
     padding: 5px 0;
 }
 
 .optionLabel {
     font-size: 0.9em;
     color: #444;
-    cursor: pointer; /* Indicate label is clickable */
-    /* Remove min-width to let option text take up natural space */
+    cursor: pointer; 
+    
 }
 
 .optionInput {
-    /* Adjust padding to be more consistent with other inputs */
+    
     padding: 8px 10px;
-    flex-grow: 1; /* Allow input to fill remaining space */
+    flex-grow: 1; 
 }
 
 .radioInput {
-    /* Standard radio button size */
+    
     margin: 0;
 }
 

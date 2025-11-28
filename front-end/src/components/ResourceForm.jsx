@@ -2,22 +2,21 @@ import React, { useState } from 'react';
 import styles from './ResourceForm.module.css';
 import { filterOptions } from '../utils/MockResources';
 
-// Form component for C (Create) and U (Update) operations
+
 const ResourceForm = ({ resourceToEdit, onSubmit, onCancel }) => {
     
-    // Define the initial default state for a NEW resource.
+    
     const defaultFormData = {
         title: '',
         description: '',
         contentLink: '', 
         longContent: '', 
-        quizData: [], // <-- ADD QUIZ DATA ARRAY
+        quizData: [], 
         type: filterOptions.contentTypes[0] || 'Guide',
         issue: filterOptions.issueCategories[0] || 'Physical Entry',
         businessType: filterOptions.businessTypes[0] || 'Any',
     };
     
-    // Set initial state: use resourceToEdit data if present, otherwise use defaults
     const [formData, setFormData] = useState(resourceToEdit || defaultFormData);
 
     const isEdit = !!resourceToEdit;
@@ -27,7 +26,7 @@ const ResourceForm = ({ resourceToEdit, onSubmit, onCancel }) => {
         const { name, value } = e.target;
         
         if (name === 'type') {
-            // When switching types, clear dynamic content fields
+    
             setFormData(prev => ({ 
                 ...prev, 
                 [name]: value,
@@ -76,7 +75,7 @@ const ResourceForm = ({ resourceToEdit, onSubmit, onCancel }) => {
     const handleSubmit = (e) => {
         e.preventDefault();
         
-        // Basic validation check (can be expanded)
+    
         if (!formData.title || !formData.description) {
              alert('Title and description are required.');
              return;
@@ -89,10 +88,10 @@ const ResourceForm = ({ resourceToEdit, onSubmit, onCancel }) => {
         onSubmit(formData);
     };
     
-    // Logic to determine which dynamic field to show
+    
     const isLinkRequired = formData.type === 'Video' || formData.type === 'Blueprint' || formData.type === 'Case Study';
     const isLongTextRequired = formData.type === 'Guide';
-    const isQuizRequired = formData.type === 'Quiz'; // <-- NEW CHECK
+    const isQuizRequired = formData.type === 'Quiz'; 
 
 
     return (

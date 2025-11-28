@@ -3,7 +3,7 @@ import styles from './ResourceCard.module.css';
 import { Link } from 'react-router-dom';
 
 const ResourceCard = ({ resource }) => {
-    // Determine tag style based on content type
+   
     const getTagClass = (type) => {
         switch (type) {
             case 'Video':
