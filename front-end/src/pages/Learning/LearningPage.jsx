@@ -5,11 +5,11 @@ import ResourceCard from '../../components/ResourceCard';
 import ResourceFilterBar from '../../components/ResourceFilterBar';
 import ResourceForm from '../../components/ResourceForm';
 
-// CRITICAL: Import the styles object from the module file
+
 import styles from './LearningPage.module.css'; 
 
 const LearningPage = () => {
-    // 1. Fetch data and CUD actions from the custom hook
+    
     const { 
         allResources, 
         addResource, 
@@ -17,11 +17,11 @@ const LearningPage = () => {
         removeResource 
     } = useResourceManagement();
     
-    // UI state to control the active view: 'cards', 'table', or 'form'
+    
     const [viewMode, setViewMode] = useState('cards'); 
     const [resourceToEdit, setResourceToEdit] = useState(null); 
 
-    // Filter state for the public card view
+    
     const [filters, setFilters] = useState({ 
         businessType: '', 
         issueCategory: '', 
@@ -33,7 +33,7 @@ const LearningPage = () => {
         setFilters(prev => ({ ...prev, [name]: value }));
     };
 
-    // Memoized filtering logic
+    
     const visibleResources = useMemo(() => {
         let result = allResources || []; 
         if (filters.searchQuery) {
@@ -51,7 +51,7 @@ const LearningPage = () => {
     }, [allResources, filters]);
 
 
-    // --- CUD Action Handlers ---
+    
 
     const handleFormSubmit = (formData) => {
         if (resourceToEdit) {
@@ -69,7 +69,7 @@ const LearningPage = () => {
         }
     };
 
-    // --- RENDER FUNCTION COMPONENTS ---
+    
     
     const renderResourceForm = () => (
         <ResourceForm
@@ -146,14 +146,14 @@ const LearningPage = () => {
         </>
     );
 
-    // --- MAIN RENDER ---
+ 
     return (
         <div className={styles.container}>
             <header className={styles.header}>
                 <h1 className={styles.title}>Learning Resources Library 📚</h1>
                 <div className={styles.headerActions}>
                     <p className={styles.subtitle}>Find guides, videos, and blueprints to improve accessibility.</p>
-                    {/* Toggle button always visible to switch to Admin/CUD Mode when viewing cards */}
+
                     {viewMode === 'cards' && (
                         <button onClick={() => setViewMode('table')} className={styles.cudToggle}>
                             Manage Resources (CUD Demo) &rarr;
@@ -162,7 +162,7 @@ const LearningPage = () => {
                 </div>
             </header>
             
-            {/* Conditional rendering based on viewMode state */}
+            
             {viewMode === 'form' && renderResourceForm()}
             {viewMode === 'table' && renderManagementTable()}
             {viewMode === 'cards' && renderPublicCards()}
