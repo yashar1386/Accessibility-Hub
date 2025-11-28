@@ -26,7 +26,6 @@ const Dashboard = () => {
       <nav className="subnav">
         <Link to="/dashboard" className="active">Dashboard</Link>
         <Link to="/learn">Learn</Link>
-        <Link to="/analysis">Analysis</Link>
         <Link to="/plan">Plan</Link>
         <Link to="/checklist">Checklist</Link>
       </nav>
@@ -108,13 +107,13 @@ const Dashboard = () => {
           <Link to="/checklist" className="secondary-btn"> Complete Checklist</Link>
           <Link to="/plan" className="secondary-btn"> Create Improvement Plan</Link>
           <Link to="/learn" className="secondary-btn"> View Learning Resources</Link>
-          <button className="secondary-btn"> Generate Report</button>
+          <button className="secondary-btn"> Generate Report</button> {/*Create report functionality later */}
         </div>
 
      
         <div className="activity-card">
           <h3>RECENT ACTIVITY</h3>
-
+{/*Make these dynamic */}
           <p> Issue resolved: Door width — 2 hours ago</p>
           <p> New issue: Bathroom access — 5 hours ago</p>
           <p> Checklist item completed — 1 day ago</p>

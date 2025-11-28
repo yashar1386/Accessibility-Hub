@@ -1,10 +1,11 @@
 import React from 'react';
 import styles from './LoginFeatures.module.css';
 
+
 function LoginFeatures() {
 return (
 
-// Place links to all the other features when they are ready 
+
 <aside className={styles.features} aria-hidden>
 <div className={styles.featureCard}>
 <h3>Track Progress</h3>
