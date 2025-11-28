@@ -2,16 +2,16 @@ import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { MockResources } from '../../utils/MockResources'; 
 
-// Helper function to extract YouTube ID and generate the embed URL
+
 const getYoutubeEmbedUrl = (url) => {
     if (!url) return null;
     
-    // Regular expression to find standard YouTube IDs (v= or embed/)
+    
     const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
     const match = url.match(regExp);
 
     if (match && match[2].length === 11) {
-        // Return the secure embed format
+        
         return `https://www.youtube.com/embed/${match[2]}`;
     }
     return null;
@@ -19,13 +19,13 @@ const getYoutubeEmbedUrl = (url) => {
 
 
 const ResourceDetailPage = () => {
-    // Get the dynamic ID from the URL
+   
     const { resourceId } = useParams();
 
-    // Convert the URL parameter to a Number
+    
     const idToFind = Number(resourceId); 
 
-    // Find the resource
+    
     const resource = MockResources.find(r => r.id === idToFind);
 
     if (!resource) {
@@ -37,24 +37,24 @@ const ResourceDetailPage = () => {
         );
     }
     
-    // CRITICAL FIX: Robust check for Quiz data presence
+    
     const isQuiz = resource.type === 'Quiz' && Array.isArray(resource.quizData) && resource.quizData.length > 0;
     
-    // State for Quiz functionality
+    
     const [quizResults, setQuizResults] = useState(isQuiz ? Array(resource.quizData.length).fill(null) : null);
     const [score, setScore] = useState(null);
 
-    // Handles user selecting an answer
+    
     const handleAnswerSelect = (questionIndex, selectedIndex) => {
-        if (score !== null) return; // Prevent changing answers after submission
+        if (score !== null) return; 
         const newResults = [...quizResults];
         newResults[questionIndex] = selectedIndex;
         setQuizResults(newResults);
     };
 
-    // Submits the quiz and calculates the score
+    
     const handleSubmitQuiz = () => {
-        // Simple check to ensure all questions were attempted
+    
         if (quizResults.some(r => r === null)) {
             alert("Please answer all questions before submitting.");
             return;
@@ -69,7 +69,7 @@ const ResourceDetailPage = () => {
         setScore(correctCount);
     };
 
-    // --- RENDER LOGIC ---
+    
 
     const renderQuiz = () => (
         <div style={{ maxWidth: '700px', margin: '20px auto', padding: '20px', background: '#eef2f7', border: '1px solid #ddd', borderRadius: '8px' }}>
@@ -98,14 +98,14 @@ const ResourceDetailPage = () => {
 
                         if (isAnswered) {
                             if (oIndex === q.correctAnswerIndex) {
-                                style.background = '#d4edda'; // Green for correct answer
+                                style.background = '#d4edda'; 
                                 style.borderColor = '#49b954';
                             } else if (isSelected) {
-                                style.background = '#f8d7da'; // Red for wrong selected answer
+                                style.background = '#f8d7da'; 
                                 style.borderColor = '#d43f3f';
                             }
                         } else if (isSelected) {
-                             style.background = '#e6f7ff'; // Light blue when selected
+                             style.background = '#e6f7ff'; 
                              style.borderColor = '#0077B6';
                         }
 
@@ -144,10 +144,10 @@ const ResourceDetailPage = () => {
         </div>
     );
 
-    // This is the fallback content render
+
     const renderDefaultContent = () => {
         const isVideo = resource.type === 'Video';
-        // Attempt to get the embed URL if it's a video
+        
         const embedUrl = isVideo ? getYoutubeEmbedUrl(resource.contentLink) : null;
         const isDocument = resource.type === 'Blueprint' || resource.type === 'Case Study';
         const contentLabel = isVideo ? 'Video Training' : resource.type === 'Guide' ? 'Full Guide Content' : `${resource.type} Link/Reference`;
@@ -156,13 +156,13 @@ const ResourceDetailPage = () => {
         return (
             <div style={{ padding: '20px', borderLeft: '4px solid #00B894', background: '#f0fff7', marginTop: '30px', borderRadius: '4px' }}>
                 <h3 style={{ color: '#1E272E', marginTop: 0 }}>{contentLabel}</h3>
+            
                 
-                {/* --- VIDEO EMBED LOGIC (Using inline responsive styles) --- */}
                 {embedUrl ? (
                     <div 
                         style={{ 
                             overflow: 'hidden', 
-                            paddingBottom: '56.25%', /* 16:9 Aspect Ratio */
+                            paddingBottom: '56.25%', 
                             position: 'relative', 
                             height: 0, 
                             marginTop: '20px', 
@@ -182,7 +182,7 @@ const ResourceDetailPage = () => {
                         ></iframe>
                     </div>
                 ) : (
-                    // --- DEFAULT TEXT/DOCUMENT LINK ---
+                    
                     <>
                         <p style={{ whiteSpace: 'pre-wrap', fontFamily: resource.type === 'Guide' ? 'sans-serif' : 'monospace', background: resource.type !== 'Guide' ? '#e9f9f2' : 'transparent', padding: '10px', borderRadius: '4px' }}>
                             {mainContent}
@@ -208,7 +208,7 @@ const ResourceDetailPage = () => {
                 **Summary:** {resource.description} | Type: {resource.type}
             </p>
             
-            {/* CRITICAL: Conditional Rendering Check */}
+            
             {isQuiz ? renderQuiz() : renderDefaultContent()}
             
             <button 

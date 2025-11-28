@@ -8,11 +8,10 @@
   --alert-red: #D63E31;
 }
 
-/* --- General Container and Header --- */
-
 .container {
     padding: 30px;
     background-color: var(--bg);
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     min-height: 100vh; 
 }
 
@@ -167,21 +166,24 @@
 
 .actionButtonsContainer {
     display: flex;
-    gap: 8px; 
+    gap: 8px;
     align-items: center;
+    justify-content: flex-start;
+    width: 100%;
 }
 
 
 .actionButton {
     padding: 6px 10px;
-    border-radius: 4px;
+    border-radius: 6px;
     cursor: pointer;
     font-size: 0.85em;
-    font-weight: 500;
-    transition: background-color 0.1s;
+    font-weight: 600;
+    transition: background-color 0.12s, color 0.12s;
     text-decoration: none;
-    display: inline-block;
-    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 
@@ -196,25 +198,52 @@
 
 
 .deleteButton {
-    border: 1px solid var(--alert-red);
-    background-color: white;
-    color: var(--alert-red);
+    border: none;
+    background-color: var(--alert-red);
+    color: var(--white);
 }
 .deleteButton:hover {
-    background-color: rgba(214, 62, 49, 0.1);
+    background-color: #c5302a;
 }
 
 
 .viewLink {
-    color: var(--primary-blue);
-    padding: 6px 0;
+    color: var(--white);
+    border: none;
+    background-color: var(--secondary-green);
+    padding: 6px 10px;
+    border-radius: 6px;
 }
 .viewLink:hover {
-    text-decoration: underline;
+    background-color: #00a370;
 }
 
 
-/* --- Responsive Adjustments --- */
+.editButton {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    border: none;
+}
+.editButton:hover {
+    background-color: #005a8c;
+}
+.actionButton.editButton {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    border: none;
+}
+.actionButton.editButton:hover {
+    background-color: #005a8c;
+}
+.resourceTable td .actionButtonsContainer .actionButton.editButton {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    border: none;
+}
+.resourceTable td .actionButtonsContainer .actionButton.editButton:hover {
+    background-color: #005a8c;
+}
+
 
 @media (max-width: 768px) {
     .container {

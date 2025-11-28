@@ -4,91 +4,75 @@ import { useResourceManagement } from '../../hooks/useResourceManagement';
 import ResourceCard from '../../components/ResourceCard';
 import ResourceFilterBar from '../../components/ResourceFilterBar';
 import ResourceForm from '../../components/ResourceForm';
-
-
-import styles from './LearningPage.module.css'; 
+import styles from './LearningPage.module.css';
 
 const LearningPage = () => {
-    
-    const { 
-        allResources, 
-        addResource, 
-        editResource, 
-        removeResource 
-    } = useResourceManagement();
-    
-    
-    const [viewMode, setViewMode] = useState('cards'); 
-    const [resourceToEdit, setResourceToEdit] = useState(null); 
+    const { allResources = [], addResource, editResource, removeResource } = useResourceManagement();
 
-    
-    const [filters, setFilters] = useState({ 
-        businessType: '', 
-        issueCategory: '', 
-        contentType: '', 
-        searchQuery: '' 
+    const [mode, setMode] = useState('cards');
+    const [editingResource, setEditingResource] = useState(null);
+
+    const [filter, setFilter] = useState({
+        businessType: '',
+        issueCategory: '',
+        contentType: '',
+        searchQuery: '',
     });
 
-    const handleFilterChange = (name, value) => {
-        setFilters(prev => ({ ...prev, [name]: value }));
-    };
+    const onFilterChange = (name, value) => setFilter(prev => ({ ...prev, [name]: value }));
 
-    
-    const visibleResources = useMemo(() => {
-        let result = allResources || []; 
-        if (filters.searchQuery) {
-            const query = filters.searchQuery.toLowerCase();
-            result = result.filter(r => 
-                r.title.toLowerCase().includes(query) || 
-                r.description.toLowerCase().includes(query)
-            );
-        }
-        if (filters.businessType) { result = result.filter(r => r.businessType === filters.businessType); }
-        if (filters.contentType) { result = result.filter(r => r.type === filters.contentType); }
-        if (filters.issueCategory) { result = result.filter(r => r.issue === filters.issueCategory); }
-        
-        return result;
-    }, [allResources, filters]);
+    const filteredResources = useMemo(() => {
+        const list = allResources || [];
+        const q = (filter.searchQuery || '').trim().toLowerCase();
+        return list.filter(r => {
+            if (q) {
+                const inText = (r.title || '').toLowerCase().includes(q) || (r.description || '').toLowerCase().includes(q);
+                if (!inText) return false;
+            }
+            if (filter.businessType && r.businessType !== filter.businessType) return false;
+            if (filter.contentType && r.type !== filter.contentType) return false;
+            if (filter.issueCategory && r.issue !== filter.issueCategory) return false;
+            return true;
+        });
+    }, [allResources, filter]);
 
-
-    
-
-    const handleFormSubmit = (formData) => {
-        if (resourceToEdit) {
-            editResource(formData.id, formData);
+    const onFormSubmit = data => {
+        if (editingResource) {
+            editResource(data.id, data);
         } else {
-            addResource(formData);
+            addResource(data);
         }
-        setViewMode('table'); 
-        setResourceToEdit(null);
+        setMode('table');
+        setEditingResource(null);
     };
 
-    const handleResourceDelete = (id) => {
-        if (window.confirm('Are you absolutely sure you want to delete this resource? This is permanent.')) { 
-             removeResource(id);
+    const confirmAndDelete = id => {
+        if (window.confirm('Delete this resource?')) {
+            removeResource(id);
         }
     };
 
     
-    
-    const renderResourceForm = () => (
-        <ResourceForm
-            resourceToEdit={resourceToEdit}
-            onSubmit={handleFormSubmit}
-            onCancel={() => setViewMode('table')}
-        />
+    const FormView = () => (
+        <ResourceForm resourceToEdit={editingResource} onSubmit={onFormSubmit} onCancel={() => setMode('table')} />
     );
 
-    const renderManagementTable = () => (
+    const ManagementView = () => (
         <div className={styles.managementContainer}>
             <header className={styles.managementHeader}>
-                <h2 className={styles.managementTitle}>Resource Management (CUD Demo)</h2>
+                <h2 className={styles.managementTitle}>Manage Resources</h2>
                 <div className={styles.managementActions}>
-                    <button onClick={() => setViewMode('cards')} className={styles.switchButton}>
-                        &larr; Back to Public View
+                    <button onClick={() => setMode('cards')} className={styles.switchButton}>
+                        Back to public view
                     </button>
-                    <button onClick={() => { setResourceToEdit(null); setViewMode('form'); }} className={styles.createButton}>
-                        + Create New Resource
+                    <button
+                        onClick={() => {
+                            setEditingResource(null);
+                            setMode('form');
+                        }}
+                        className={styles.createButton}
+                    >
+                        + New resource
                     </button>
                 </div>
             </header>
@@ -103,69 +87,71 @@ const LearningPage = () => {
                     </tr>
                 </thead>
                 <tbody>
-                    {(allResources || []).map((resource) => (
+                    {allResources.map(resource => (
                         <tr key={resource.id}>
                             <td>{resource.id}</td>
                             <td>{resource.title}</td>
                             <td>{resource.type}</td>
                             <td>
-                                <button onClick={() => { setResourceToEdit(resource); setViewMode('form'); }} className={styles.actionButton}>
-                                    Edit
-                                </button>
-                                <button onClick={() => handleResourceDelete(resource.id)} className={`${styles.actionButton} ${styles.deleteButton}`}>
-                                    Delete
-                                </button>
-                                <Link to={`/resource/${resource.id}`} className={styles.actionButton} style={{ marginLeft: '10px', textDecoration: 'none' }}>View</Link>
+                                <div className={styles.actionButtonsContainer}>
+                                    <button
+                                        onClick={() => {
+                                            setEditingResource(resource);
+                                            setMode('form');
+                                        }}
+                                        className={`${styles.actionButton} ${styles.editButton}`}
+                                    >
+                                        Edit
+                                    </button>
+                                    <button onClick={() => confirmAndDelete(resource.id)} className={`${styles.actionButton} ${styles.deleteButton}`}>
+                                        Delete
+                                    </button>
+                                    <Link to={`/resource/${resource.id}`} className={`${styles.actionButton} ${styles.viewLink}`}>
+                                        View
+                                    </Link>
+                                </div>
                             </td>
                         </tr>
                     ))}
                 </tbody>
             </table>
-            {(!allResources || allResources.length === 0) && (
-                <p className={styles.emptyMessage}>No resources found. Time to add some helpful guides!</p>
-            )}
+
+            {allResources.length === 0 && <p className={styles.emptyMessage}>No resources yet — add one to get started.</p>}
         </div>
     );
-    
-    const renderPublicCards = () => (
+
+    const PublicCards = () => (
         <>
-            <ResourceFilterBar 
-                currentFilters={filters} 
-                onFilterChange={handleFilterChange} 
-            />
-            
+            <ResourceFilterBar currentFilters={filter} onFilterChange={onFilterChange} />
+
             <div className={styles.resourceGrid}>
-                {(visibleResources || []).map(resource => (
+                {filteredResources.map(resource => (
                     <ResourceCard key={resource.id} resource={resource} />
                 ))}
-                
-                {(!visibleResources || visibleResources.length === 0) && (
-                    <p className={styles.noResults}>No resources match your current selection.</p>
-                )}
+
+                {filteredResources.length === 0 && <p className={styles.noResults}>No resources match your filters.</p>}
             </div>
         </>
     );
 
- 
     return (
         <div className={styles.container}>
             <header className={styles.header}>
-                <h1 className={styles.title}>Learning Resources Library 📚</h1>
+                <h1 className={styles.title}>Learning Resources</h1>
                 <div className={styles.headerActions}>
-                    <p className={styles.subtitle}>Find guides, videos, and blueprints to improve accessibility.</p>
+                    <p className={styles.subtitle}>Guides, videos, and templates to help teams ship accessibly.</p>
 
-                    {viewMode === 'cards' && (
-                        <button onClick={() => setViewMode('table')} className={styles.cudToggle}>
-                            Manage Resources (CUD Demo) &rarr;
+                    {mode === 'cards' && (
+                        <button onClick={() => setMode('table')} className={styles.cudToggle}>
+                            Manage resources →
                         </button>
                     )}
                 </div>
             </header>
-            
-            
-            {viewMode === 'form' && renderResourceForm()}
-            {viewMode === 'table' && renderManagementTable()}
-            {viewMode === 'cards' && renderPublicCards()}
+
+            {mode === 'form' && <FormView />}
+            {mode === 'table' && <ManagementView />}
+            {mode === 'cards' && <PublicCards />}
         </div>
     );
 };

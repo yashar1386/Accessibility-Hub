@@ -10,7 +10,6 @@ const ResourceFilterBar = ({ currentFilters, onFilterChange }) => {
 
     return (
         <div className={styles.filterBar}>
-            {/* Search Input */}
             <input
                 type="text"
                 name="searchQuery"
@@ -19,8 +18,7 @@ const ResourceFilterBar = ({ currentFilters, onFilterChange }) => {
                 onChange={handleChange}
                 className={styles.searchInput}
             />
-
-            {/* Business Type Filter */}
+            
             <select name="businessType" onChange={handleChange} value={currentFilters.businessType} className={styles.filterSelect}>
                 <option value="">All Business Types</option>
                 {filterOptions.businessTypes.map(type => (
@@ -28,16 +26,13 @@ const ResourceFilterBar = ({ currentFilters, onFilterChange }) => {
                 ))}
             </select>
             
-            {/* Issue Category Filter */}
             <select name="issueCategory" onChange={handleChange} value={currentFilters.issueCategory} className={styles.filterSelect}>
                 <option value="">All Issue Categories</option>
                 {filterOptions.issueCategories.map(issue => (
                     <option key={issue} value={issue}>{issue}</option>
                 ))}
             </select>
-
-
-            {/* Content Type Filter */}
+            
             <select name="contentType" onChange={handleChange} value={currentFilters.contentType} className={styles.filterSelect}>
                 <option value="">All Content Types</option>
                 {filterOptions.contentTypes.map(type => (

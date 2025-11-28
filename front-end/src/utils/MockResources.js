@@ -1,4 +1,3 @@
-// Default mock data to populate the Learning Resources Library for demo/testing.
 export const MockResources = [
     {
         id: 1,
@@ -15,7 +14,7 @@ export const MockResources = [
         title: "Staff Training: Serving Deaf Customers",
         type: "Video",
         issue: "Customer Service",
-        businessBase: "Restaurant",
+        businessType: "Restaurant",
         description: "Video series covering basic etiquette, communication tips, and T-coil system use for front-line staff.",
         longContent: "",
         contentLink: "https://youtube.com/watch?v=staff-training-video"
@@ -53,16 +52,15 @@ export const MockResources = [
     {
         id: 6,
         title: "Staff Accessibility Knowledge Check",
-        type: "Quiz", // <-- NEW TYPE
+        type: "Quiz",
         issue: "Customer Service",
         businessType: "Restaurant",
         description: "Test your team's knowledge on basic customer interaction and facility standards.",
-        // NEW QUIZ STRUCTURE:
         quizData: [ 
             {
                 question: "What is the minimum required clear width for an accessible doorway?",
                 options: ["28 inches", "30 inches", "32 inches", "36 inches"],
-                correctAnswerIndex: 2, // 32 inches
+                correctAnswerIndex: 2,
             },
             {
                 question: "If a customer is visually impaired, how should you guide them to a table?",
@@ -80,10 +78,8 @@ export const MockResources = [
     },
 ];
 
-// Data needed for the filter bar options (must be exported for ResourceFilterBar to work)
 export const filterOptions = {
     businessTypes: ["Retail Store", "Restaurant", "Office", "Any"],
     issueCategories: ["Physical Entry", "Customer Service", "Digital Accessibility", "Restrooms", "Seating & Tables"],
-    // ADD NEW TYPE HERE:
     contentTypes: ["Guide", "Video", "Blueprint", "Case Study", "Quiz"],
 };

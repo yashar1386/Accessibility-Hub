@@ -19,7 +19,7 @@
 }
 
 .searchInput:focus {
-    border-color: #0077B6; 
+    border-color: #0077B6;
     outline: none;
     box-shadow: 0 0 0 2px rgba(0,119,182,0.1);
 }
@@ -34,11 +34,10 @@
 }
 
 .filterSelect:focus {
-    border-color: #0077B6; 
+    border-color: #0077B6;
     outline: none;
 }
 
-/* Responsive adjustment */
 @media (max-width: 768px) {
     .filterBar {
         flex-direction: column;
