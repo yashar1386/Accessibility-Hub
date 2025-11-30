@@ -107,7 +107,7 @@ const Dashboard = () => {
           <Link to="/checklist" className="secondary-btn"> Complete Checklist</Link>
           <Link to="/plan" className="secondary-btn"> Create Improvement Plan</Link>
           <Link to="/learn" className="secondary-btn"> View Learning Resources</Link>
-          <button className="secondary-btn"> Generate Report</button> {/*Create report functionality later */}
+          <Link to="/report" className="secondary-btn">Generate Report</Link> {/*Create report functionality later */}
         </div>
 
      
