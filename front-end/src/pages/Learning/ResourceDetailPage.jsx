@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { MockResources } from '../../utils/MockResources'; 
+import styles from './ResourceDetailPage.module.css';
 
 
 const getYoutubeEmbedUrl = (url) => {
@@ -30,9 +31,9 @@ const ResourceDetailPage = () => {
 
     if (!resource) {
         return (
-            <div style={{ padding: '30px', textAlign: 'center' }}>
+            <div className={styles.notFound}>
                 <h1>Resource Not Found</h1>
-                <Link to="/learn" style={{ color: '#0077B6', textDecoration: 'none', fontWeight: 'bold' }}>&larr; Back to Library</Link>
+                <Link to="/learn" className={styles.notFoundLink}>&larr; Back to Library</Link>
             </div>
         );
     }
@@ -72,27 +73,23 @@ const ResourceDetailPage = () => {
     
 
     const renderQuiz = () => (
-        <div style={{ maxWidth: '700px', margin: '20px auto', padding: '20px', background: '#eef2f7', border: '1px solid #ddd', borderRadius: '8px' }}>
-            <h3 style={{ color: '#0077B6', marginTop: 0 }}>Knowledge Check: {resource.title}</h3>
-            <p style={{ fontSize: '0.9em', color: '#444' }}>{resource.description}</p>
-            <hr style={{ margin: '20px 0' }} />
+        <div className={styles.quizContainer}>
+            <h3 className={styles.quizTitle}>Knowledge Check: {resource.title}</h3>
+            <p className={styles.quizDescription}>{resource.description}</p>
+            <hr className={styles.hr} />
 
             {(resource.quizData || []).map((q, qIndex) => (
-                <div key={qIndex} style={{ marginBottom: '25px', padding: '15px', background: 'white', border: score !== null && quizResults[qIndex] === q.correctAnswerIndex ? '2px solid #00B894' : '1px solid #eee', borderRadius: '6px', boxShadow: '0 1px 4px rgba(0,0,0,0.05)' }}>
-                    <p style={{ fontWeight: 'bold', margin: '0 0 10px 0', color: '#1E272E' }}>
+                <div key={qIndex} className={styles.quizCard} style={{ border: score !== null && quizResults[qIndex] === q.correctAnswerIndex ? '2px solid #00B894' : '1px solid #eee' }}>
+                    <p className={styles.quizQuestion}>
                         {qIndex + 1}. {q.question}
                     </p>
                     {(q.options || []).map((option, oIndex) => {
                         const isSelected = quizResults[qIndex] === oIndex;
                         const isAnswered = score !== null;
                         
-                        let style = { 
-                            padding: '10px', 
-                            cursor: isAnswered ? 'default' : 'pointer', 
-                            borderRadius: '4px', 
-                            border: '1px solid #ccc', 
-                            margin: '8px 0',
-                            transition: 'all 0.1s ease',
+                        let style = {
+                            
+                            cursor: isAnswered ? 'default' : 'pointer',
                             fontWeight: isSelected ? '600' : 'normal',
                         };
 
@@ -114,9 +111,10 @@ const ResourceDetailPage = () => {
                             <div 
                                 key={oIndex} 
                                 onClick={!isAnswered ? () => handleAnswerSelect(qIndex, oIndex) : undefined}
+                                className={styles.option}
                                 style={style}
                             >
-                                <span style={{ marginRight: '10px' }}>
+                                <span className={styles.optionLabel}>
                                     {String.fromCharCode(65 + oIndex)}.
                                 </span>
                                 {option}
@@ -129,16 +127,17 @@ const ResourceDetailPage = () => {
             {score === null ? (
                 <button 
                     onClick={handleSubmitQuiz} 
-                    style={{ padding: '10px 20px', backgroundColor: '#0077B6', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer', display: 'block', width: '100%', opacity: quizResults.some(r => r === null) ? 0.6 : 1 }}
+                    className={styles.submitButton}
+                    style={{ opacity: quizResults.some(r => r === null) ? 0.6 : 1 }}
                 >
                     Submit Quiz
                 </button>
             ) : (
-                <div style={{ textAlign: 'center', padding: '20px', background: score === resource.quizData.length ? '#d4edda' : '#f8d7da', borderRadius: '6px' }}>
-                    <h4 style={{ color: score === resource.quizData.length ? '#49b954' : '#d43f3f', margin: 0 }}>
+                <div className={styles.resultBox} style={{ background: score === resource.quizData.length ? '#d4edda' : '#f8d7da' }}>
+                    <h4 className={styles.resultTitle} style={{ color: score === resource.quizData.length ? '#49b954' : '#d43f3f' }}>
                         Quiz Completed! Score: {score} out of {resource.quizData.length}
                     </h4>
-                    <p style={{ fontSize: '0.9em', color: '#444', margin: '5px 0 0 0' }}>Review the highlighted correct answers above.</p>
+                    <p className={styles.resultText}>Review the highlighted correct answers above.</p>
                 </div>
             )}
         </div>
@@ -154,22 +153,11 @@ const ResourceDetailPage = () => {
         const mainContent = resource.longContent || resource.contentLink || 'Content link not provided. See description for summary.';
 
         return (
-            <div style={{ padding: '20px', borderLeft: '4px solid #00B894', background: '#f0fff7', marginTop: '30px', borderRadius: '4px' }}>
-                <h3 style={{ color: '#1E272E', marginTop: 0 }}>{contentLabel}</h3>
-            
-                
+            <div className={styles.contentBox}>
+                <h3 className={styles.contentTitle}>{contentLabel}</h3>
+
                 {embedUrl ? (
-                    <div 
-                        style={{ 
-                            overflow: 'hidden', 
-                            paddingBottom: '56.25%', 
-                            position: 'relative', 
-                            height: 0, 
-                            marginTop: '20px', 
-                            borderRadius: '6px',
-                            boxShadow: '0 4px 10px rgba(0, 0, 0, 0.2)'
-                        }}
-                    >
+                    <div className={styles.embedWrapper}>
                         <iframe 
                             width="100%" 
                             height="100%" 
@@ -178,18 +166,17 @@ const ResourceDetailPage = () => {
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                             allowFullScreen
                             title={resource.title}
-                            style={{ position: 'absolute', top: 0, left: 0 }}
+                            className={styles.embedIframe}
                         ></iframe>
                     </div>
                 ) : (
-                    
                     <>
-                        <p style={{ whiteSpace: 'pre-wrap', fontFamily: resource.type === 'Guide' ? 'sans-serif' : 'monospace', background: resource.type !== 'Guide' ? '#e9f9f2' : 'transparent', padding: '10px', borderRadius: '4px' }}>
+                        <p className={styles.preContent}>
                             {mainContent}
                         </p>
-                        
+
                         {(isDocument || isVideo) && resource.contentLink && (
-                            <a href={resource.contentLink} target="_blank" rel="noopener noreferrer" style={{ color: '#0077B6', fontWeight: 'bold' }}>
+                            <a href={resource.contentLink} target="_blank" rel="noopener noreferrer" className={styles.externalLink}>
                                 {isVideo ? 'Watch on YouTube (External)' : 'View Document'}
                             </a>
                         )}
@@ -200,24 +187,21 @@ const ResourceDetailPage = () => {
     };
     
     return (
-        <div style={{ padding: '30px', maxWidth: '1000px', margin: '0 auto' }}>
-            
-            <Link to="/learn" style={{ float: 'right', color: '#0077B6', textDecoration: 'none', fontWeight: 'bold' }}>&larr; Back to Library</Link>
-            <h1 style={{ color: '#1E272E', marginBottom: '5px' }}>{resource.title}</h1>
-            <p style={{ fontSize: '0.9em', color: '#666', borderBottom: '1px solid #eee', paddingBottom: '15px' }}>
+        <div className={styles.container}>
+
+            <Link to="/learn" className={styles.backLink}>&larr; Back to Library</Link>
+            <h1 className={styles.title}>{resource.title}</h1>
+            <p className={styles.summary}>
                 **Summary:** {resource.description} | Type: {resource.type}
             </p>
-            
-            
+
             {isQuiz ? renderQuiz() : renderDefaultContent()}
-            
-            <button 
-                style={{ marginTop: '30px', padding: '12px 25px', backgroundColor: '#00B894', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer', fontWeight: 'bold' }}
-            >
+
+            <button className={styles.improvementButton}>
                 Start Improvement Plan based on this Resource
             </button>
-            
-            <p style={{ marginTop: '20px', fontSize: '0.8em', color: '#888' }}>
+
+            <p className={styles.metaText}>
                 Applies to: {resource.businessType} | Issue: {resource.issue}
             </p>
         </div>

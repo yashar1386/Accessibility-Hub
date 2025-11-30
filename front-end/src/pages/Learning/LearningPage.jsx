@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { useResourceManagement } from '../../hooks/useResourceManagement';
 import ResourceCard from '../../components/ResourceCard';
@@ -19,7 +19,7 @@ const LearningPage = () => {
         searchQuery: '',
     });
 
-    const onFilterChange = (name, value) => setFilter(prev => ({ ...prev, [name]: value }));
+    const onFilterChange = useCallback((name, value) => setFilter(prev => ({ ...prev, [name]: value })), [setFilter]);
 
     const filteredResources = useMemo(() => {
         const list = allResources || [];
