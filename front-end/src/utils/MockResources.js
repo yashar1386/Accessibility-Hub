@@ -17,7 +17,7 @@ export const MockResources = [
         businessType: "Restaurant",
         description: "Video series covering basic etiquette, communication tips, and T-coil system use for front-line staff.",
         longContent: "",
-        contentLink: "https://youtube.com/watch?v=staff-training-video"
+        contentLink: "https://youtu.be/PdIw4Pkfw_c?si=tVLnzFJ5Rj4y95dr"
     },
     {
         id: 3,
@@ -70,7 +70,7 @@ export const MockResources = [
                     "Point and verbally direct them.",
                     "Ask them to wait until another staff member is free."
                 ],
-                correctAnswerIndex: 1, // Sighted guide technique
+                correctAnswerIndex: 1, 
             }
         ],
         longContent: "",
