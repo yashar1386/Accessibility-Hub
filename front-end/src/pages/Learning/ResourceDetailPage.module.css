@@ -1,6 +1,9 @@
 .container {
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   color: #1E272E;
+  padding: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
 }
 
 /* small helpers */
@@ -10,12 +13,6 @@
 
 .container p {
   font-family: inherit;
-}
-
-.container {
-  padding: 30px;
-  max-width: 1000px;
-  margin: 0 auto;
 }
 
 .notFound {
