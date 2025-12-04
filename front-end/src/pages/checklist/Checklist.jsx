@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import styles from "./Checklist.module.css";
 
-export default function Checklist() {
+function Checklist() {
   const initialItems = [
     { id: 1, text: "Does the page look good", done: false, file: null },
     { id: 2, text: "Keyboard nav still need some work tbh", done: false, file: null },
@@ -199,3 +199,5 @@ export default function Checklist() {
     </div>
   );
 }
+
+export default Checklist;

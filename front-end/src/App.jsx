@@ -5,6 +5,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import { AuthProvider } from "./context/AuthContext";
 import LearningPage from "./pages/Learning/LearningPage";
 import ResourceDetailPage from "./pages/Learning/ResourceDetailPage"; 
+import Checklist from "./pages/checklist/Checklist";
  
 
 function App() {
@@ -42,7 +43,16 @@ function App() {
             }
           />
           
-       
+           <Route
+        path="/checklist"
+        element={
+          <ProtectedRoute>
+            <Checklist />
+          </ProtectedRoute>
+        }
+        />
+
+
         </Routes>
       
     </AuthProvider>

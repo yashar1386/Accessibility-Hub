@@ -6,6 +6,7 @@ import Dashboard from "../pages/Dashboard/dashboard";
 import ProtectedRoute from "../components/ProtectedRoute";
 import LearningPage from "../pages/Learning/LearningPage"; 
 import ResourceDetailPage from "../pages/Learning/ResourceDetailPage";
+import Checklist from "../pages/checklist/Checklist";
 
 
 const AppRoutes = () => {
@@ -30,6 +31,16 @@ const AppRoutes = () => {
           </ProtectedRoute>
         }
       />
+
+       <Route
+        path="/checklist"
+        element={
+          <ProtectedRoute>
+            <Checklist />
+          </ProtectedRoute>
+        }
+        />
+
       <Route
         path="/resource/:resourceId"
         element={
