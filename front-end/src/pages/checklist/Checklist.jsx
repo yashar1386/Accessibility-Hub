@@ -1,82 +1,27 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import styles from "./Checklist.module.css";
+import { useChecklist } from "../../context/ChecklistContext"; 
 
 function Checklist() {
-  const initialItems = [
-    { id: 1, text: "Does the page look good", done: false, file: null },
-    { id: 2, text: "Keyboard nav still need some work tbh", done: false, file: null },
-    { id: 3, text: "Checkbox working ", done: false, file: null },
-    { id: 4, text: "Does the toggle button break when it hasa filee in it", done: false, file: null },
-    { id: 5, text: "Does the progress bar work", done: false, file: null },
-    { id: 6, text: "Does the refresh keep suff saved", done: false, file: null },
-    { id: 7, text: "Does the upload file work", done: false, file: null },
-    { id: 8, text: "does the delete button still work", done: false, file: null },
-  ];
-
-  {/* Loads up temporrary checklist */}
-  const [items, setItems] = useState(() => {
-    const saved = localStorage.getItem("checklistItems");
-    return saved ? JSON.parse(saved) : initialItems;
-  });
-
-  {/* Load saved toggle state */}
-  const [hideCompleted, setHideCompleted] = useState(() => {
-    const saved = localStorage.getItem("hideCompleted");
-    return saved === "true" ? true : false;
-  });
+  const {
+    items,
+    hideCompleted,
+    progress,
+    progressColor,
+    statusText,
+    toggleItem,
+    addNewItem,
+    deleteItem,
+    uploadFile,
+    setHideCompleted,
+  } = useChecklist();
 
   const [newItem, setNewItem] = useState("");
 
-  {/* Save checklist whenever it changes */}
-  useEffect(() => {
-    localStorage.setItem("checklistItems", JSON.stringify(items));
-  }, [items]);
-
-  {/* Save hideCompleted toggle */}
-  useEffect(() => {
-    localStorage.setItem("hideCompleted", hideCompleted);
-  }, [hideCompleted]);
-
-  {/* Toggle completion */}
-  const toggleItem = (id) => {
-    setItems((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, done: !item.done } : item
-      )
-    );
-  };
-
-  {/* Add a new item */}
-  const addNewItem = () => {
-    if (!newItem.trim()) return;
-
-    const newEntry = {
-      id: Date.now(),
-      text: newItem.trim(),
-      done: false,
-      file: null,
-    };
-
-    setItems((prev) => [...prev, newEntry]);
+  const handleAddNewItem = () => {
+    addNewItem(newItem);
     setNewItem("");
   };
-
-  {/* Delete item */}
-  const deleteItem = (id) => {
-    setItems((prev) => prev.filter((item) => item.id !== id));
-  };
-
-  {/* File upload */}
-  const uploadFile = (id, file) => {
-    setItems((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, file: file.name } : item
-      )
-    );
-  };
-
-  const progress =
-    (items.filter((i) => i.done).length / items.length) * 100;
 
   return (
     <div className={styles.container}>
@@ -93,16 +38,17 @@ function Checklist() {
       {/* PROGRESS BAR */}
       <div className={styles.progressCard}>
         <span className={styles.progressLabel}>Overall Progress</span>
-
         <div className={styles.progressBar}>
           <div
             className={styles.progressFill}
-            style={{ width: `${progress}%` }}
+            style={{ 
+              width: `${progress}%`,
+              backgroundColor: progressColor 
+            }}
           ></div>
         </div>
-
         <span className={styles.progressPercent}>
-          {Math.round(progress)}%
+          {progress}% - {statusText}
         </span>
       </div>
 
@@ -121,9 +67,8 @@ function Checklist() {
             border: "1px solid #ccc",
           }}
         />
-
         <button
-          onClick={addNewItem}
+          onClick={handleAddNewItem}
           style={{
             background: "var(--primary)",
             color: "white",

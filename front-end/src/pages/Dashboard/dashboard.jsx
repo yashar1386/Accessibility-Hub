@@ -2,13 +2,24 @@ import React from "react";
 import { Link } from "react-router-dom"; 
 import "./dashboard.css";
 import { useAuthContext } from "../../context/AuthContext";
+import { useChecklist } from "../../context/ChecklistContext";
+
 
 const Dashboard = () => {
   // Fake user + dummy metrics
   const { user, logout } = useAuthContext();
+  const { progress, progressColor, statusText } = useChecklist();
 
   const userName = user?.name || "User";
   const businessName = "Accessibility Business Ltd"; 
+
+
+const getColorClass = (percentage) => {
+    if (percentage <= 40) return 'red';
+    if (percentage <= 70) return 'yellow';
+    return 'green';
+  };
+
 
   return (
     <div className="dashboard-container">
@@ -53,8 +64,13 @@ const Dashboard = () => {
 
         <div className="metric-card">
           <h3>COMPLIANCE STATUS</h3>
-          <p className="metric-value yellow">65%</p>
-          <p className="metric-sub yellow"> On Track</p>
+          <p className={`metric-value ${progressColor}`}>
+            {progress}%
+          </p>
+          <p className={`metric-sub ${progressColor}`}>
+            {progress <= 40 ? 'Needs Work' : 
+             progress <= 70 ? 'On Track' : 'Excellent'}
+          </p>
         </div>
       </section>
 

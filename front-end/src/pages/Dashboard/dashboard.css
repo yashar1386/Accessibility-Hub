@@ -269,6 +269,38 @@
   margin-top: 1rem;
 }
 
+
+
+.red {
+  color: #ff4d4f;
+}
+
+.yellow {
+  color: #faad14 ;
+}
+
+.green {
+  color: #52c41a ;
+}
+
+
+.bg-red {
+  background-color: #ff4d4f ;
+}
+
+.bg-yellow {
+  background-color: #faad14;
+}
+
+.bg-green {
+  background-color: #52c41a;
+}
+
+
+
+
+
+
 /* Tablet Styles */
 @media (min-width: 768px) {
   .dashboard-container {
