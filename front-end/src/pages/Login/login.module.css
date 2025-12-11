@@ -1,12 +1,13 @@
 .loginContainer {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 2rem;
   padding: 1rem;
   background: #F5F7FA;
   min-height: 100vh;
   align-items: center;
   justify-content: center;
+  width: 100%;
 }
 
 .loginCard {
@@ -125,9 +126,9 @@
 @media (min-width: 1024px) {
   .loginContainer {
     display: grid;
-    grid-template-columns: 1fr 360px;
+    grid-template-columns: 1fr 1fr;
     align-items: start;
-    gap: 3rem;
+    gap: 4rem;
     padding: 2rem;
     max-width: 100%;
     margin: 0 auto;
