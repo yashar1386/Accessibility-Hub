@@ -8,17 +8,13 @@ import { useChecklist } from "../../context/ChecklistContext";
 const Dashboard = () => {
   // Fake user + dummy metrics
   const { user, logout } = useAuthContext();
-  const { progress, progressColor, statusText } = useChecklist();
+  const { progress, progressColor} = useChecklist();
 
   const userName = user?.name || "User";
   const businessName = "Accessibility Business Ltd"; 
 
 
-const getColorClass = (percentage) => {
-    if (percentage <= 40) return 'red';
-    if (percentage <= 70) return 'yellow';
-    return 'green';
-  };
+
 
 
   return (
