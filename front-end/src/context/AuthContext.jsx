@@ -1,34 +1,35 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useState, useEffect } from "react";
+import { getToken, setToken, removeToken } from "../utils/token";
 
-const AuthContext = createContext();
+export const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(false);
 
-  const login = async (email) => {
-    setLoading(true);
+  useEffect(() => {
+    const token = getToken();
+    if (token) {
+      setIsAuthenticated(true);
+      setUser({ email: "demo@business.com" });
+    }
+  }, []);
 
-    // Simulate loading delay 
-    await new Promise((res) => setTimeout(res, 1000));
-
+  const login = (email) => {
+    setToken("mock-jwt-token");
+    setIsAuthenticated(true);
     setUser({ email });
-    setLoading(false);
-
-    return { success: true };
   };
 
   const logout = () => {
+    removeToken();
+    setIsAuthenticated(false);
     setUser(null);
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, logout }}>
+    <AuthContext.Provider value={{ isAuthenticated, user, login, logout }}>
       {children}
     </AuthContext.Provider>
   );
-};
-
-export const useAuthContext = () => {
-  return useContext(AuthContext);
 };

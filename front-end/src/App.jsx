@@ -1,59 +1,32 @@
 import { Routes, Route } from "react-router-dom";
-import Login from "./pages/Login/login";
-import Dashboard from "./pages/Dashboard/dashboard";
-import ProtectedRoute from "./components/ProtectedRoute";
 import { AuthProvider } from "./context/AuthContext";
 import { ChecklistProvider } from "./context/ChecklistContext";
-import LearningPage from "./pages/Learning/LearningPage";
-import ResourceDetailPage from "./pages/Learning/ResourceDetailPage"; 
-import Checklist from "./pages/checklist/Checklist";
- 
+import LoginPage from "./pages/Login/loginPage"; 
+import Checklist from "./pages/checklist/Checklist"; 
+import DashboardLayout from "./pages/Dashboard/dashboardLayout";
+import DashboardHome from "./pages/Dashboard/dashboardHome";
+import Learn from "./pages/Learning/LearningPage"; 
+import ProtectedRoute from "./routes/ProtectedRoute";
 
 function App() {
   return (
     <AuthProvider>
       <ChecklistProvider>
         <Routes>
-          <Route path="/" element={<Login />} />
-          <Route path="/login" element={<Login />} />
+          <Route path="/" element={<LoginPage />} />
 
           <Route
             path="/dashboard"
             element={
               <ProtectedRoute>
-                <Dashboard />
+                <DashboardLayout />
               </ProtectedRoute>
             }
-          />
-          <Route
-            path="/learn"
-            element={
-              <ProtectedRoute>
-                <LearningPage />
-              </ProtectedRoute>
-            }
-          />
-          
-          
-          <Route
-            path="/resource/:resourceId"
-            element={
-              <ProtectedRoute>
-                <ResourceDetailPage />
-              </ProtectedRoute>
-            }
-          />
-          
-           <Route
-        path="/checklist"
-        element={
-          <ProtectedRoute>
-            <Checklist />
-          </ProtectedRoute>
-        }
-        />
-
-
+          >
+            <Route index element={<DashboardHome />} />
+            <Route path="learn" element={<Learn />} />
+            <Route path="checklist" element={<Checklist />} />
+          </Route>
         </Routes>
       </ChecklistProvider>
     </AuthProvider>

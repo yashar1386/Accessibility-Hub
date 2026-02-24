@@ -1,0 +1,88 @@
+
+.data-table-container {
+  margin-top: 1rem;
+}
+
+.issues-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.issues-table th,
+.issues-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+.issues-table th {
+  background-color: var(--primary-blue);
+  color: white;
+}
+
+.severity-high {
+  color: var(--alert-red);
+  font-weight: bold;
+}
+.severity-medium {
+  color: var(--warning-yellow);
+  font-weight: bold;
+}
+.severity-low {
+  color: var(--green);
+  font-weight: bold;
+}
+
+.edit-btn,
+.delete-btn {
+  margin-right: 0.5rem;
+  padding: 0.3rem 0.6rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.edit-btn {
+  background-color: var(--primary-blue);
+  color: white;
+}
+.delete-btn {
+  background-color: var(--alert-red);
+  color: white;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.modal-content {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 500px;
+}
+.modal-content label {
+  display: block;
+  margin-bottom: 1rem;
+}
+.modal-content input,
+.modal-content textarea,
+.modal-content select {
+  width: 100%;
+  padding: 0.5rem;
+  margin-top: 0.25rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.modal-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+}

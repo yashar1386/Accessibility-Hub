@@ -1,133 +1,52 @@
+import { useState } from "react";
+import { useAuth } from "../../hooks/useAuth";
+import styles from "./LoginForm.module.css";
 
-import React, { useRef, useState } from 'react';
-import { useAuthContext} from '../../context/AuthContext';
-import { useNavigate } from 'react-router-dom';
-import styles from './LoginForm.module.css';
+function LoginForm({ onSuccess }) {
+  const { login } = useAuth();
+  const [form, setForm] = useState({ email: "", password: "" });
+  const [error, setError] = useState("");
 
-function LoginForm() {
-  const emailRef = useRef(null);
-  const passwordRef = useRef(null);
+  const handleChange = (e) =>
+    setForm({ ...form, [e.target.name]: e.target.value });
 
-  const [submitted, setSubmitted] = useState(false);
-  const [errors, setErrors] = useState({ email: '', password: '' });
-
-
-  const { login, loading } = useAuthContext();
-  const navigate = useNavigate();
-
-
-  function validateInput(emailValue, passwordValue) {
-    const newErrors = { email: '', password: '' };
-    let isValid = true;
-
-    const email = (emailValue || '').trim();
-    const password = (passwordValue || '').trim();
-
-    if (email === '') {
-      newErrors.email = 'Email is required';
-      isValid = false;
-    } else if (!/\S+@\S+\.\S+/.test(email)) {
-      newErrors.email = 'Please enter a valid email';
-      isValid = false;
-    }
-
-    if (password === '') {
-      newErrors.password = 'Password is required';
-      isValid = false;
-    } else if (password.length < 6) {
-      newErrors.password = 'Password must be at least 6 characters';
-      isValid = false;
-    }
-
-    setErrors(newErrors);
-    return isValid;
-  }
-
-  
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    
-  
-    const emailValue = emailRef.current ? emailRef.current.value : '';
-    const passwordValue = passwordRef.current ? passwordRef.current.value : '';
+    setError("");
 
-    const valid = validateInput(emailValue, passwordValue);
-    
-    if (valid) {
-      setSubmitted(true);
-      
-   
-      const result = await login(emailValue, passwordValue);
-      
-      if (result.success) {
-        
-        setTimeout(() => {
-          navigate('/dashboard');
-        }, 1500);
-      }
-    } else {
-      setSubmitted(false);
+    if (!form.email.includes("@")) {
+      setError("Invalid email");
+      return;
     }
+
+    login(form.email);
+    if (onSuccess) onSuccess();
   };
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit} noValidate>
-      <div className={styles.formGroup}>
-        <label htmlFor="email" className={styles.inputLabel}>Email</label>
-        <input
-          id="email"
-          type="email"
-          ref={emailRef}
-          placeholder="you@example.com"
-          className={styles.inputField}
-          aria-describedby="email-error"
-          disabled={loading}
-        />
-        <div
-          id="email-error"
-          role="alert"
-          className={`${styles.errorMsg} ${errors.email ? styles.visible : ''}`}
-        >
-          {errors.email}
-        </div>
-      </div>
+    <form onSubmit={handleSubmit}>
+      <h2>Login</h2>
 
-      <div className={styles.formGroup}>
-        <label htmlFor="password" className={styles.inputLabel}>Password</label>
-        <input
-          id="password"
-          type="password"
-          ref={passwordRef}
-          placeholder="Enter your password"
-          className={styles.inputField}
-          aria-describedby="password-error"
-          disabled={loading} 
-        />
-        <div
-          id="password-error"
-          role="alert"
-          className={`${styles.errorMsg} ${errors.password ? styles.visible : ''}`}
-        >
-          {errors.password}
-        </div>
-      </div>
+      {error && <p className={styles.error}>{error}</p>}
 
-      <div className={styles.actions}>
-        <button 
-          type="submit" 
-          className={styles.signInButton} 
-          aria-pressed={submitted}
-          disabled={loading} 
-        >
-          {loading ? 'Signing In...' : 'Sign In'} 
-        </button>
-      </div>
+      <input
+        name="email"
+        placeholder="Email"
+        onChange={handleChange}
+        className={styles.input}
+      />
 
-      {submitted && (
-        <p className={styles.successMessage} role="status">
-          {loading ? 'Authenticating...' : 'Login successful! Redirecting...'}
-        </p>
-      )}
+      <input
+        type="password"
+        name="password"
+        placeholder="Password"
+        onChange={handleChange}
+        className={styles.input}
+      />
+
+      <button type="submit" className={styles.primaryButton}>
+        Login
+      </button>
     </form>
   );
 }
