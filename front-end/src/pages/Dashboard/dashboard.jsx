@@ -117,9 +117,9 @@ const Dashboard = () => {
         <div className="quick-card">
           <h3>QUICK ACTIONS</h3>
           <Link to="/dashboard/checklist" className="secondary-btn">Complete Checklist</Link>
-          <Link to="/dashboard/plan" className="secondary-btn">Create Improvement Plan</Link>
+          
           <Link to="/dashboard/learn" className="secondary-btn">View Learning Resources</Link>
-          <Link to="/dashboard/report" className="secondary-btn">Generate Report</Link>
+         
         </div>
         <div className="activity-card">
           <h3>RECENT ACTIVITY</h3>
