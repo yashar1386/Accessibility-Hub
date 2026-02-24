@@ -1,4 +1,4 @@
-// components/DataTable.jsx
+
 import { useState } from 'react';
 import './dataTable.css'; 
 

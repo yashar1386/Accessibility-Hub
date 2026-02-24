@@ -1,9 +1,8 @@
-
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import { useChecklist } from "../../context/ChecklistContext";
-import { issueService } from "../../services/dashboardService";
+import { issueService, chartService, activityService } from "../../services/dashboardService";
 import DataTable from "./dataTable";
 import "./dashboard.css";
 
@@ -11,44 +10,79 @@ const Dashboard = () => {
   const { user, logout } = useAuth();
   const { progress, progressColor } = useChecklist();
   const [issues, setIssues] = useState([]);
+  const [chart, setChart] = useState(null);
+  const [activities, setActivities] = useState([]);
   const [loading, setLoading] = useState(true);
 
   const userName = user?.name || "User";
 
+ 
   useEffect(() => {
-    loadIssues();
+    loadDashboardData();
   }, []);
 
-  const loadIssues = () => {
-    const data = issueService.getIssues();
-    setIssues(data);
+  const loadDashboardData = () => {
+    const issuesData = issueService.getIssues();
+    const chartData = chartService.getChart();
+    const activitiesData = activityService.getActivities();
+    setIssues(issuesData);
+    setChart(chartData);
+    setActivities(activitiesData);
     setLoading(false);
   };
 
+ 
+  const refreshData = () => {
+    setIssues(issueService.getIssues());
+    setChart(chartService.getChart());
+    setActivities(activityService.getActivities());
+  };
+
+ 
   const handleCreate = (newIssue) => {
-    const created = issueService.createIssue(newIssue);
-    setIssues((prev) => [...prev, created]);
+    issueService.createIssue(newIssue);
+    refreshData();
   };
 
   const handleEdit = (id, updatedFields) => {
-    const updated = issueService.updateIssue(id, updatedFields);
-    if (updated) {
-      setIssues((prev) =>
-        prev.map((issue) => (issue.id === id ? updated : issue))
-      );
-    }
+    issueService.updateIssue(id, updatedFields);
+    refreshData();
   };
 
   const handleDelete = (id) => {
     issueService.deleteIssue(id);
-    setIssues((prev) => prev.filter((issue) => issue.id !== id));
+    refreshData();
   };
 
+  
   const overallScore = issues.length
-    ? Math.round((issues.filter((i) => i.severity !== 'high').length / issues.length) * 100)
+    ? Math.round(
+        (issues.filter((i) => i.severity !== 'high').length / issues.length) * 100
+      )
     : 72;
   const activeIssues = issues.length;
   const urgentIssues = issues.filter((i) => i.severity === 'high').length;
+
+  
+  const getMonthlyChange = () => {
+    if (!chart || chart.scores.length < 2) return 0;
+    const lastMonth = chart.scores[chart.scores.length - 1];
+    const prevMonth = chart.scores[chart.scores.length - 2];
+    return Math.round(lastMonth - prevMonth);
+  };
+  const monthlyChange = getMonthlyChange();
+
+  
+  const formatTimestamp = (timestamp) => {
+    const diff = Date.now() - timestamp;
+    const minutes = Math.floor(diff / 60000);
+    const hours = Math.floor(minutes / 60);
+    const days = Math.floor(hours / 24);
+    if (days > 0) return `${days} day${days > 1 ? 's' : ''} ago`;
+    if (hours > 0) return `${hours} hour${hours > 1 ? 's' : ''} ago`;
+    if (minutes > 0) return `${minutes} minute${minutes > 1 ? 's' : ''} ago`;
+    return 'just now';
+  };
 
   return (
     <>
@@ -59,12 +93,14 @@ const Dashboard = () => {
         <button onClick={logout}>Logout</button>
       </section>
 
-      {/* Metric row */}
+     
       <section className="metric-row">
         <div className="metric-card">
           <h3>OVERALL SCORE</h3>
           <p className="metric-value primary">{overallScore}%</p>
-          <p className="metric-sub green">+8% This month</p>
+          <p className={`metric-sub ${monthlyChange >= 0 ? 'green' : 'red'}`}>
+            {monthlyChange >= 0 ? '+' : ''}{monthlyChange}% This month
+          </p>
         </div>
         <div className="metric-card">
           <h3>ACTIVE ISSUES</h3>
@@ -82,21 +118,26 @@ const Dashboard = () => {
 
       {/* Main grid */}
       <section className="main-grid">
+        
         <div className="progress-card">
           <h3>PROGRESS OVER TIME</h3>
           <div className="fake-chart">
-            <div className="chart-bar h-20"></div>
-            <div className="chart-bar h-40"></div>
-            <div className="chart-bar h-60"></div>
-            <div className="chart-bar h-50"></div>
-            <div className="chart-bar h-70"></div>
-            <div className="chart-bar h-90"></div>
+            {chart && chart.scores.map((score, idx) => (
+              <div
+                key={idx}
+                className="chart-bar"
+                style={{ height: `${score}%` }}
+              ></div>
+            ))}
           </div>
           <div className="chart-months">
-            <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+            {chart && chart.months.map((month, idx) => (
+              <span key={idx}>{month}</span>
+            ))}
           </div>
         </div>
 
+        {/* Issues table with full CRUD */}
         <div className="common-issues-card">
           <h3>MANAGE ISSUES</h3>
           {loading ? (
@@ -112,20 +153,21 @@ const Dashboard = () => {
         </div>
       </section>
 
-      {/* Bottom grid */}
       <section className="bottom-grid">
         <div className="quick-card">
           <h3>QUICK ACTIONS</h3>
           <Link to="/dashboard/checklist" className="secondary-btn">Complete Checklist</Link>
-          
           <Link to="/dashboard/learn" className="secondary-btn">View Learning Resources</Link>
-         
         </div>
+
+        
         <div className="activity-card">
           <h3>RECENT ACTIVITY</h3>
-          <p>Issue resolved: Door width — 2 hours ago</p>
-          <p>New issue: Bathroom access — 5 hours ago</p>
-          <p>Checklist item completed — 1 day ago</p>
+          {activities.map((act) => (
+            <p key={act.id}>
+              {act.description} — {formatTimestamp(act.timestamp)}
+            </p>
+          ))}
         </div>
       </section>
     </>
