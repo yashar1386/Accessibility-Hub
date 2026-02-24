@@ -20,15 +20,10 @@ const DashboardLayout = () => {
         <NavLink to="/dashboard/learn" className={({ isActive }) => isActive ? "active" : ""}>
           Learn
         </NavLink>
-        <NavLink to="/dashboard/plan" className={({ isActive }) => isActive ? "active" : ""}>
-          Plan
-        </NavLink>
         <NavLink to="/dashboard/checklist" className={({ isActive }) => isActive ? "active" : ""}>
           Checklist
         </NavLink>
-        <NavLink to="/dashboard/report" className={({ isActive }) => isActive ? "active" : ""}>
-          Report
-        </NavLink>
+       
       </nav>
 
       
