@@ -1,13 +1,13 @@
-package Group.project.gp;
+package Startup2.coursework;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class GpApplication {
+public class CourseworkApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(GpApplication.class, args);
+		SpringApplication.run(CourseworkApplication.class, args);
 	}
 
 }

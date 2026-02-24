@@ -1,10 +1,10 @@
-package Group.project.gp;
+package Startup2.coursework;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class GpApplicationTests {
+class CourseworkApplicationTests {
 
 	@Test
 	void contextLoads() {
