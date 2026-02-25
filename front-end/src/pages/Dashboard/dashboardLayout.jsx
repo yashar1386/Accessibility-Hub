@@ -1,5 +1,5 @@
 import { Outlet, NavLink } from "react-router-dom";
-import "./dashboard.css"; // make sure styles are imported
+import "./dashboard.css"; 
 
 const DashboardLayout = () => {
   return (
