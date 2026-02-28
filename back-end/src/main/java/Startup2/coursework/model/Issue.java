@@ -1,89 +1,111 @@
-package Startup2.coursework.model; 
+package Startup2.coursework.model;
 
-  
+import javax.persistence.*;
+import java.time.LocalDateTime;
 
-import lombok.Data; 
+@Entity
+@Table(name = "issues")
+public class Issue {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-import lombok.NoArgsConstructor; 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "business_id", nullable = false)
+    private User business;
 
-import org.hibernate.annotations.CreationTimestamp; 
+    @Column(nullable = false)
+    private String title;
 
-import org.hibernate.annotations.UpdateTimestamp; 
+    @Column(columnDefinition = "TEXT")
+    private String description;
 
-  
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Severity severity;
 
-import javax.persistence.*; 
+    private Integer reports = 0;
 
-import java.time.LocalDateTime; 
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 
-  
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now();
+    }
 
-@Entity 
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
 
-@Table(name = "issues") 
+    public enum Severity {
+        high, medium, low
+    }
 
-@Data 
+    // Getters and Setters
+    public Long getId() {
+        return id;
+    }
 
-@NoArgsConstructor 
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-public class Issue { 
+    public User getBusiness() {
+        return business;
+    }
 
-    @Id 
+    public void setBusiness(User business) {
+        this.business = business;
+    }
 
-    @GeneratedValue(strategy = GenerationType.IDENTITY) 
+    public String getTitle() {
+        return title;
+    }
 
-    private Long id; 
+    public void setTitle(String title) {
+        this.title = title;
+    }
 
-  
+    public String getDescription() {
+        return description;
+    }
 
-    @ManyToOne(fetch = FetchType.LAZY) 
+    public void setDescription(String description) {
+        this.description = description;
+    }
 
-    @JoinColumn(name = "business_id", nullable = false) 
+    public Severity getSeverity() {
+        return severity;
+    }
 
-    private User business; 
+    public void setSeverity(Severity severity) {
+        this.severity = severity;
+    }
 
-  
+    public Integer getReports() {
+        return reports;
+    }
 
-    @Column(nullable = false) 
+    public void setReports(Integer reports) {
+        this.reports = reports;
+    }
 
-    private String title; 
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
 
-  
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
 
-    @Column(columnDefinition = "TEXT") 
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
 
-    private String description; 
-
-  
-
-    @Enumerated(EnumType.STRING) 
-
-    @Column(nullable = false) 
-
-    private Severity severity; 
-
-  
-
-    private Integer reports = 0; 
-
-  
-
-    @CreationTimestamp 
-
-    private LocalDateTime createdAt; 
-
-  
-
-    @UpdateTimestamp 
-
-    private LocalDateTime updatedAt; 
-
-  
-
-    public enum Severity { 
-
-        high, medium, low 
-
-    } 
-
-} 
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+}

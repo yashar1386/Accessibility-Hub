@@ -1,121 +1,154 @@
-package Startup2.coursework.model;  
+package Startup2.coursework.model;
 
-   
+import javax.persistence.*;
+import java.time.LocalDateTime;
+import java.util.List;
 
-import lombok.Data;  
+@Entity
+@Table(name = "resources")
+public class Resource {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-import lombok.NoArgsConstructor;  
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "business_id", nullable = false)
+    private User business;
 
-import org.hibernate.annotations.CreationTimestamp;  
+    @Column(nullable = false)
+    private String title;
 
-import org.hibernate.annotations.UpdateTimestamp;  
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private ResourceType type;
 
-   
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private IssueCategory issueCategory;
 
-import javax.persistence.*;  
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private BusinessType businessType;
 
-import java.time.LocalDateTime;  
+    @Column(columnDefinition = "TEXT")
+    private String description;
 
-import java.util.List;  
+    @Column(columnDefinition = "TEXT")
+    private String longContent;
 
-   
+    private String contentLink;
 
-@Entity  
+    @OneToMany(mappedBy = "resource", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<QuizQuestion> quizQuestions;
 
-@Table(name = "resources")  
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 
-@Data  
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now();
+    }
 
-@NoArgsConstructor  
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
 
-public class Resource {  
+    // Getters and Setters
+    public Long getId() {
+        return id;
+    }
 
-    @Id  
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-    @GeneratedValue(strategy = GenerationType.IDENTITY)  
+    public User getBusiness() {
+        return business;
+    }
 
-    private Long id;  
+    public void setBusiness(User business) {
+        this.business = business;
+    }
 
-   
+    public String getTitle() {
+        return title;
+    }
 
-    @ManyToOne(fetch = FetchType.LAZY)  
+    public void setTitle(String title) {
+        this.title = title;
+    }
 
-    @JoinColumn(name = "business_id", nullable = false)  
+    public ResourceType getType() {
+        return type;
+    }
 
-    private User business;  
+    public void setType(ResourceType type) {
+        this.type = type;
+    }
 
-   
+    public IssueCategory getIssueCategory() {
+        return issueCategory;
+    }
 
-    @Column(nullable = false)  
+    public void setIssueCategory(IssueCategory issueCategory) {
+        this.issueCategory = issueCategory;
+    }
 
-    private String title;  
+    public BusinessType getBusinessType() {
+        return businessType;
+    }
 
-   
+    public void setBusinessType(BusinessType businessType) {
+        this.businessType = businessType;
+    }
 
-    @Enumerated(EnumType.STRING)  
+    public String getDescription() {
+        return description;
+    }
 
-    @Column(nullable = false)  
+    public void setDescription(String description) {
+        this.description = description;
+    }
 
-    private ResourceType type;  
+    public String getLongContent() {
+        return longContent;
+    }
 
-   
+    public void setLongContent(String longContent) {
+        this.longContent = longContent;
+    }
 
-    @Enumerated(EnumType.STRING)  
+    public String getContentLink() {
+        return contentLink;
+    }
 
-    @Column(nullable = false)  
+    public void setContentLink(String contentLink) {
+        this.contentLink = contentLink;
+    }
 
-    private IssueCategory issueCategory;  
+    public List<QuizQuestion> getQuizQuestions() {
+        return quizQuestions;
+    }
 
-   
+    public void setQuizQuestions(List<QuizQuestion> quizQuestions) {
+        this.quizQuestions = quizQuestions;
+    }
 
-    @Enumerated(EnumType.STRING)  
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
 
-    @Column(nullable = false)  
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
 
-    private BusinessType businessType;  
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
 
-   
-
-    @Column(columnDefinition = "TEXT")  
-
-    private String description;  
-
-   
-
-    @Column(columnDefinition = "TEXT")  
-
-    private String longContent;  
-
-   
-
-    private String contentLink;  
-
-   
-
-    @OneToMany(mappedBy = "resource", cascade = CascadeType.ALL, orphanRemoval = true)  
-
-    private List<QuizQuestion> quizQuestions;  
-
-   
-
-    @CreationTimestamp  
-
-    private LocalDateTime createdAt;  
-
-   
-
-    @UpdateTimestamp  
-
-    private LocalDateTime updatedAt;  
-
-}  
-
-   
-
-
-
-   
-
-
-   
-
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+}

@@ -1,71 +1,94 @@
-package Startup2.coursework.model; 
+package Startup2.coursework.model;
 
-  
+import javax.persistence.*;
+import java.time.LocalDateTime;
 
-import lombok.Data; 
+@Entity
+@Table(name = "checklist_items")
+public class ChecklistItem {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-import lombok.NoArgsConstructor; 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "business_id", nullable = false)
+    private User business;
 
-import org.hibernate.annotations.CreationTimestamp; 
+    @Column(nullable = false, length = 500)
+    private String text;
 
-import org.hibernate.annotations.UpdateTimestamp; 
+    private Boolean done = false;
 
-  
+    private String file;
 
-import javax.persistence.*; 
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 
-import java.time.LocalDateTime; 
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now();
+    }
 
-  
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
 
-@Entity 
+    // Getters and setters
+    public Long getId() {
+        return id;
+    }
 
-@Table(name = "checklist_items") 
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-@Data 
+    public User getBusiness() {
+        return business;
+    }
 
-@NoArgsConstructor 
+    public void setBusiness(User business) {
+        this.business = business;
+    }
 
-public class ChecklistItem { 
+    public String getText() {
+        return text;
+    }
 
-    @Id 
+    public void setText(String text) {
+        this.text = text;
+    }
 
-    @GeneratedValue(strategy = GenerationType.IDENTITY) 
+    public Boolean getDone() {
+        return done;
+    }
 
-    private Long id; 
+    public void setDone(Boolean done) {
+        this.done = done;
+    }
 
-  
+    public String getFile() {
+        return file;
+    }
 
-    @ManyToOne(fetch = FetchType.LAZY) 
+    public void setFile(String file) {
+        this.file = file;
+    }
 
-    @JoinColumn(name = "business_id", nullable = false) 
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
 
-    private User business; 
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
 
-  
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
 
-    @Column(nullable = false, length = 500) 
-
-    private String text; 
-
-  
-
-    private Boolean done = false; 
-
-  
-
-    private String file; // stored file path or filename 
-
-  
-
-    @CreationTimestamp 
-
-    private LocalDateTime createdAt; 
-
-  
-
-    @UpdateTimestamp 
-
-    private LocalDateTime updatedAt; 
-
-} 
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+}

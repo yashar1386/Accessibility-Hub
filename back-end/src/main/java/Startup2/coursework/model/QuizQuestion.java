@@ -1,67 +1,81 @@
-package Startup2.coursework.model;  
+package Startup2.coursework.model;
 
-   
+import javax.persistence.*;
+import java.time.LocalDateTime;
 
-import lombok.Data;  
+@Entity
+@Table(name = "quiz_questions")
+public class QuizQuestion {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-import lombok.NoArgsConstructor;  
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "resource_id", nullable = false)
+    private Resource resource;
 
-import org.hibernate.annotations.CreationTimestamp;  
+    @Column(nullable = false, columnDefinition = "TEXT")
+    private String questionText;
 
-   
+    @Column(nullable = false, columnDefinition = "JSON")
+    private String options;
 
-import javax.persistence.*;  
+    @Column(nullable = false)
+    private Integer correctAnswerIndex;
 
-import java.time.LocalDateTime;  
+    private LocalDateTime createdAt;
 
-   
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+    }
 
-@Entity  
+    // Getters and Setters
+    public Long getId() {
+        return id;
+    }
 
-@Table(name = "quiz_questions")  
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-@Data  
+    public Resource getResource() {
+        return resource;
+    }
 
-@NoArgsConstructor  
+    public void setResource(Resource resource) {
+        this.resource = resource;
+    }
 
-public class QuizQuestion {  
+    public String getQuestionText() {
+        return questionText;
+    }
 
-    @Id  
+    public void setQuestionText(String questionText) {
+        this.questionText = questionText;
+    }
 
-    @GeneratedValue(strategy = GenerationType.IDENTITY)  
+    public String getOptions() {
+        return options;
+    }
 
-    private Long id;  
+    public void setOptions(String options) {
+        this.options = options;
+    }
 
-   
+    public Integer getCorrectAnswerIndex() {
+        return correctAnswerIndex;
+    }
 
-    @ManyToOne(fetch = FetchType.LAZY)  
+    public void setCorrectAnswerIndex(Integer correctAnswerIndex) {
+        this.correctAnswerIndex = correctAnswerIndex;
+    }
 
-    @JoinColumn(name = "resource_id", nullable = false)  
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
 
-    private Resource resource;  
-
-   
-
-    @Column(nullable = false, columnDefinition = "TEXT")  
-
-    private String questionText;  
-
-   
-
-    @Column(nullable = false, columnDefinition = "JSON")  
-
-    private String options; // Stored as JSON array, e.g., ["opt1","opt2","opt3","opt4"]  
-
-   
-
-    @Column(nullable = false)  
-
-    private Integer correctAnswerIndex; // 0-3  
-
-   
-
-    @CreationTimestamp  
-
-    private LocalDateTime createdAt;  
-
-}  
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+}

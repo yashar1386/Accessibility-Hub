@@ -1,71 +1,94 @@
-package Startup2.coursework.model;  
+package Startup2.coursework.model;
 
-   
+import javax.persistence.*;
+import java.time.LocalDateTime;
 
-import lombok.Data;  
+@Entity
+@Table(name = "users")
+public class User {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-import lombok.NoArgsConstructor;  
+    @Column(nullable = false)
+    private String businessName;
 
-import org.hibernate.annotations.CreationTimestamp;  
+    @Column(nullable = false, unique = true)
+    private String email;
 
-import org.hibernate.annotations.UpdateTimestamp;  
+    @Column(nullable = false)
+    private String passwordHash;
 
-   
+    private Boolean hideCompleted = false;
 
-import javax.persistence.*;  
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 
-import java.time.LocalDateTime;  
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now();
+    }
 
-   
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
 
-@Entity  
+    // Getters and Setters
+    public Long getId() {
+        return id;
+    }
 
-@Table(name = "users")  
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-@Data  
+    public String getBusinessName() {
+        return businessName;
+    }
 
-@NoArgsConstructor  
+    public void setBusinessName(String businessName) {
+        this.businessName = businessName;
+    }
 
-public class User {  
+    public String getEmail() {
+        return email;
+    }
 
-    @Id  
+    public void setEmail(String email) {
+        this.email = email;
+    }
 
-    @GeneratedValue(strategy = GenerationType.IDENTITY)  
+    public String getPasswordHash() {
+        return passwordHash;
+    }
 
-    private Long id;  
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
+    }
 
-   
+    public Boolean getHideCompleted() {
+        return hideCompleted;
+    }
 
-    @Column(nullable = false)  
+    public void setHideCompleted(Boolean hideCompleted) {
+        this.hideCompleted = hideCompleted;
+    }
 
-    private String businessName;  
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
 
-   
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
 
-    @Column(nullable = false, unique = true)  
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
 
-    private String email;  
-
-   
-
-    @Column(nullable = false)  
-
-    private String passwordHash;  
-
-   
-
-    private Boolean hideCompleted = false;  
-
-   
-
-    @CreationTimestamp  
-
-    private LocalDateTime createdAt;  
-
-   
-
-    @UpdateTimestamp  
-
-    private LocalDateTime updatedAt;  
-
-}  
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+}

@@ -1,13 +1,42 @@
 package Startup2.coursework.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
 import java.util.Map;
 
-@Data
-@AllArgsConstructor
 public class ErrorResponse {
     private int status;
     private String message;
     private Map<String, String> errors;
+
+    public ErrorResponse() {}
+
+    public ErrorResponse(int status, String message, Map<String, String> errors) {
+        this.status = status;
+        this.message = message;
+        this.errors = errors;
+    }
+
+    // Getters and setters
+    public int getStatus() {
+        return status;
+    }
+
+    public void setStatus(int status) {
+        this.status = status;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+    public Map<String, String> getErrors() {
+        return errors;
+    }
+
+    public void setErrors(Map<String, String> errors) {
+        this.errors = errors;
+    }
 }

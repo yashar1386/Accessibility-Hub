@@ -1,67 +1,81 @@
-package Startup2.coursework.model; 
+package Startup2.coursework.model;
 
-  
+import javax.persistence.*;
+import java.time.LocalDateTime;
 
-import lombok.Data; 
+@Entity
+@Table(name = "activities")
+public class Activity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-import lombok.NoArgsConstructor; 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "business_id", nullable = false)
+    private User business;
 
-import org.hibernate.annotations.CreationTimestamp; 
+    @Column(nullable = false, length = 500)
+    private String description;
 
-  
+    @Column(nullable = false, length = 50)
+    private String type;
 
-import javax.persistence.*; 
+    @Column(nullable = false)
+    private Long timestamp;
 
-  
+    private LocalDateTime createdAt;
 
-@Entity 
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+    }
 
-@Table(name = "activities") 
+    // Getters and setters
+    public Long getId() {
+        return id;
+    }
 
-@Data 
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-@NoArgsConstructor 
+    public User getBusiness() {
+        return business;
+    }
 
-public class Activity { 
+    public void setBusiness(User business) {
+        this.business = business;
+    }
 
-    @Id 
+    public String getDescription() {
+        return description;
+    }
 
-    @GeneratedValue(strategy = GenerationType.IDENTITY) 
+    public void setDescription(String description) {
+        this.description = description;
+    }
 
-    private Long id; 
+    public String getType() {
+        return type;
+    }
 
-  
+    public void setType(String type) {
+        this.type = type;
+    }
 
-    @ManyToOne(fetch = FetchType.LAZY) 
+    public Long getTimestamp() {
+        return timestamp;
+    }
 
-    @JoinColumn(name = "business_id", nullable = false) 
+    public void setTimestamp(Long timestamp) {
+        this.timestamp = timestamp;
+    }
 
-    private User business; 
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
 
-  
-
-    @Column(nullable = false, length = 500) 
-
-    private String description; 
-
-  
-
-    @Column(nullable = false, length = 50) 
-
-    private String type; // e.g., "issue_created", "checklist_completed" 
-
-  
-
-    @Column(nullable = false) 
-
-    private Long timestamp; // milliseconds 
-
-  
-
-    @CreationTimestamp 
-
-    private java.time.LocalDateTime createdAt; 
-
-} 
-
-  
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+}

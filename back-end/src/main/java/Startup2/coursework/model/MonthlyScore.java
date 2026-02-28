@@ -1,75 +1,88 @@
-package Startup2.coursework.model; 
+package Startup2.coursework.model;
 
-  
+import javax.persistence.*;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 
-import lombok.Data; 
+@Entity
+@Table(name = "monthly_scores", uniqueConstraints = {
+        @UniqueConstraint(columnNames = {"business_id", "month"})
+})
+public class MonthlyScore {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-import lombok.NoArgsConstructor; 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "business_id", nullable = false)
+    private User business;
 
-import org.hibernate.annotations.CreationTimestamp; 
+    @Column(nullable = false)
+    private LocalDate month;
 
-import org.hibernate.annotations.UpdateTimestamp; 
+    @Column(nullable = false)
+    private Integer score;
 
-  
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 
-import javax.persistence.*; 
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now();
+    }
 
-import java.time.LocalDate; 
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
 
-import java.time.LocalDateTime; 
+    // Getters and setters
+    public Long getId() {
+        return id;
+    }
 
-  
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-@Entity 
+    public User getBusiness() {
+        return business;
+    }
 
-@Table(name = "monthly_scores", uniqueConstraints = { 
+    public void setBusiness(User business) {
+        this.business = business;
+    }
 
-        @UniqueConstraint(columnNames = {"business_id", "month"}) 
+    public LocalDate getMonth() {
+        return month;
+    }
 
-}) 
+    public void setMonth(LocalDate month) {
+        this.month = month;
+    }
 
-@Data 
+    public Integer getScore() {
+        return score;
+    }
 
-@NoArgsConstructor 
+    public void setScore(Integer score) {
+        this.score = score;
+    }
 
-public class MonthlyScore { 
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
 
-    @Id 
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
 
-    @GeneratedValue(strategy = GenerationType.IDENTITY) 
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
 
-    private Long id; 
-
-  
-
-    @ManyToOne(fetch = FetchType.LAZY) 
-
-    @JoinColumn(name = "business_id", nullable = false) 
-
-    private User business; 
-
-  
-
-    @Column(nullable = false) 
-
-    private LocalDate month; // first day of month 
-
-  
-
-    @Column(nullable = false) 
-
-    private Integer score; 
-
-  
-
-    @CreationTimestamp 
-
-    private LocalDateTime createdAt; 
-
-  
-
-    @UpdateTimestamp 
-
-    private LocalDateTime updatedAt; 
-
-} 
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+}
