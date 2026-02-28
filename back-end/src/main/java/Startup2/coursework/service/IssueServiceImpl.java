@@ -3,7 +3,7 @@ package Startup2.coursework.service;
 import Startup2.coursework.dto.IssueRequest;
 import Startup2.coursework.dto.IssueResponse;
 import Startup2.coursework.exception.ResourceNotFoundException;
-import Startup2.coursework.exception.UnauthorizedException;
+import Startup2.coursework.exception.UnauthorisedException;
 import Startup2.coursework.model.Issue;
 import Startup2.coursework.model.User;
 import Startup2.coursework.repository.IssueRepository;
@@ -31,7 +31,7 @@ public class IssueServiceImpl implements IssueService {
     private User getAuthenticatedUser(Authentication authentication) {
         String email = authentication.getName();
         return userRepository.findByEmail(email)
-                .orElseThrow(() -> new UnauthorizedException("User not found"));
+                .orElseThrow(() -> new UnauthorisedException("User not found"));
     }
 
     @Override
@@ -66,7 +66,7 @@ public class IssueServiceImpl implements IssueService {
         Issue issue = issueRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Issue not found"));
         if (!issue.getBusiness().getId().equals(user.getId())) {
-            throw new UnauthorizedException("Access denied");
+            throw new UnauthorisedException("Access denied");
         }
 
         issue.setTitle(request.getTitle());
@@ -87,7 +87,7 @@ public class IssueServiceImpl implements IssueService {
         Issue issue = issueRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Issue not found"));
         if (!issue.getBusiness().getId().equals(user.getId())) {
-            throw new UnauthorizedException("Access denied");
+            throw new UnauthorisedException("Access denied");
         }
         issueRepository.delete(issue);
         activityService.logActivity(user, "Issue deleted: " + issue.getTitle(), "issue_deleted");

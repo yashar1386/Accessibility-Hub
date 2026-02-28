@@ -3,7 +3,7 @@ package Startup2.coursework.service;
 import Startup2.coursework.dto.ChecklistItemRequest;
 import Startup2.coursework.dto.ChecklistItemResponse;
 import Startup2.coursework.exception.ResourceNotFoundException;
-import Startup2.coursework.exception.UnauthorizedException;
+import Startup2.coursework.exception.UnauthorisedException;
 import Startup2.coursework.model.ChecklistItem;
 import Startup2.coursework.model.User;
 import Startup2.coursework.repository.ChecklistItemRepository;
@@ -42,7 +42,7 @@ public class ChecklistServiceImpl implements ChecklistService {
     private User getAuthenticatedUser(Authentication authentication) {
         String email = authentication.getName();
         return userRepository.findByEmail(email)
-                .orElseThrow(() -> new UnauthorizedException("User not found"));
+                .orElseThrow(() -> new UnauthorisedException("User not found"));
     }
 
     @Override
@@ -72,7 +72,7 @@ public class ChecklistServiceImpl implements ChecklistService {
         ChecklistItem item = checklistItemRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Checklist item not found"));
         if (!item.getBusiness().getId().equals(user.getId())) {
-            throw new UnauthorizedException("Access denied");
+            throw new UnauthorisedException("Access denied");
         }
         if (request.getText() != null) {
             item.setText(request.getText());
@@ -96,7 +96,7 @@ public class ChecklistServiceImpl implements ChecklistService {
         ChecklistItem item = checklistItemRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Checklist item not found"));
         if (!item.getBusiness().getId().equals(user.getId())) {
-            throw new UnauthorizedException("Access denied");
+            throw new UnauthorisedException("Access denied");
         }
         checklistItemRepository.delete(item);
     }
@@ -108,7 +108,7 @@ public class ChecklistServiceImpl implements ChecklistService {
         ChecklistItem item = checklistItemRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Checklist item not found"));
         if (!item.getBusiness().getId().equals(user.getId())) {
-            throw new UnauthorizedException("Access denied");
+            throw new UnauthorisedException("Access denied");
         }
 
         // Create upload directory if not exists

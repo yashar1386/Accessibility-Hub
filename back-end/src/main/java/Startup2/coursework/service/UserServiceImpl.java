@@ -1,6 +1,6 @@
 package Startup2.coursework.service;
 
-import Startup2.coursework.exception.UnauthorizedException;
+import Startup2.coursework.exception.UnauthorisedException;
 import Startup2.coursework.model.User;
 import Startup2.coursework.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,7 +16,7 @@ public class UserServiceImpl implements UserService {
     private User getAuthenticatedUser(Authentication authentication) {
         String email = authentication.getName();
         return userRepository.findByEmail(email)
-                .orElseThrow(() -> new UnauthorizedException("User not found"));
+                .orElseThrow(() -> new UnauthorisedException("User not found"));
     }
 
     @Override

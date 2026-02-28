@@ -68,9 +68,9 @@ public class GlobalExceptionHandler {
 
   
 
-    @ExceptionHandler(UnauthorizedException.class) 
+    @ExceptionHandler(UnauthorisedException.class) 
 
-    public ResponseEntity<ErrorResponse> handleUnauthorized(UnauthorizedException ex) { 
+    public ResponseEntity<ErrorResponse> handleUnauthorized(UnauthorisedException ex) { 
 
         ErrorResponse errorResponse = new ErrorResponse(HttpStatus.FORBIDDEN.value(), ex.getMessage(), null); 
 

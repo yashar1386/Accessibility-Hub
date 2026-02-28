@@ -112,26 +112,10 @@ public class Resource {
 
    
 
-// Enums (can be placed in separate files or inner classes)  
 
-enum ResourceType {  
-
-    Guide, Video, Blueprint, CaseStudy, Quiz  
-
-}  
 
    
 
-enum IssueCategory {  
-
-    PhysicalEntry, CustomerService, DigitalAccessibility, Restrooms, SeatingTables  
-
-}  
 
    
 
-enum BusinessType {  
-
-    RetailStore, Restaurant, Office, Any  
-
-}  

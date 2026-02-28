@@ -3,7 +3,7 @@ package Startup2.coursework.service;
 import Startup2.coursework.dto.ResourceRequest;
 import Startup2.coursework.dto.ResourceResponse;
 import Startup2.coursework.exception.ResourceNotFoundException;
-import Startup2.coursework.exception.UnauthorizedException;
+import Startup2.coursework.exception.UnauthorisedException;
 import Startup2.coursework.model.*;
 import Startup2.coursework.repository.QuizQuestionRepository;
 import Startup2.coursework.repository.ResourceRepository;
@@ -38,7 +38,7 @@ public class ResourceServiceImpl implements ResourceService {
     private User getAuthenticatedUser(Authentication authentication) {
         String email = authentication.getName();
         return userRepository.findByEmail(email)
-                .orElseThrow(() -> new UnauthorizedException("User not found"));
+                .orElseThrow(() -> new UnauthorisedException("User not found"));
     }
 
     @Override
@@ -55,7 +55,7 @@ public class ResourceServiceImpl implements ResourceService {
         Resource resource = resourceRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Resource not found"));
         if (!resource.getBusiness().getId().equals(user.getId())) {
-            throw new UnauthorizedException("Access denied");
+            throw new UnauthorisedException("Access denied");
         }
         return mapToResponse(resource);
     }
@@ -104,7 +104,7 @@ public class ResourceServiceImpl implements ResourceService {
         Resource resource = resourceRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Resource not found"));
         if (!resource.getBusiness().getId().equals(user.getId())) {
-            throw new UnauthorizedException("Access denied");
+            throw new UnauthorisedException("Access denied");
         }
 
         resource.setTitle(request.getTitle());
@@ -149,7 +149,7 @@ public class ResourceServiceImpl implements ResourceService {
         Resource resource = resourceRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Resource not found"));
         if (!resource.getBusiness().getId().equals(user.getId())) {
-            throw new UnauthorizedException("Access denied");
+            throw new UnauthorisedException("Access denied");
         }
         resourceRepository.delete(resource);
         activityService.logActivity(user, "Resource deleted: " + resource.getTitle(), "resource_deleted");
