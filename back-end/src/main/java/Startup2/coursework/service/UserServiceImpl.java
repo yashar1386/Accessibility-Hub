@@ -1,6 +1,5 @@
 package Startup2.coursework.service;
 
-import Startup2.coursework.dto.UserPreferencesRequest;
 import Startup2.coursework.exception.UnauthorizedException;
 import Startup2.coursework.model.User;
 import Startup2.coursework.repository.UserRepository;
