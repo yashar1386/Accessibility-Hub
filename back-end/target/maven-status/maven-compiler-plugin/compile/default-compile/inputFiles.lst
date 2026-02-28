@@ -10,6 +10,7 @@
 /Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/service/IssueServiceImpl.java
 /Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/service/AuthServiceImpl.java
 /Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/service/ChecklistService.java
+/Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/repository/ChecklistItemRepository.java
 /Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/service/ResourceService.java
 /Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/service/CustomUserDetailsService.java
 /Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/dto/IssueRequest.java
@@ -30,11 +31,13 @@
 /Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/util/JwtUtil.java
 /Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/model/User.java
 /Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/model/QuizQuestion.java
+/Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/model/IssueCategory.java
 /Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/service/AuthService.java
 /Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/service/ActivityServiceImpl.java
 /Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/repository/MonthlyScoreRepository.java
 /Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/service/DashboardServiceImpl.java
 /Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/controller/IssueController.java
+/Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/model/BusinessType.java
 /Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/controller/UserController.java
 /Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/dto/ChecklistItemResponse.java
 /Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/service/ChecklistServiceImpl.java
@@ -50,5 +53,6 @@
 /Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/service/IssueService.java
 /Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/exception/BadRequestException.java
 /Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/exception/ResourceNotFoundException.java
+/Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/model/ResourceType.java
 /Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/model/Issue.java
 /Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/repository/UserRepository.java
