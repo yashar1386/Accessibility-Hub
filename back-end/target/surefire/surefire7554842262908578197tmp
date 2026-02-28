@@ -1,5 +1,5 @@
 #surefire
-#Sat Feb 28 18:02:10 GMT 2026
+#Sat Feb 28 18:22:12 GMT 2026
 childDelegation=false
 classPathUrl.0=/Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/target/test-classes
 classPathUrl.1=/Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/target/classes
@@ -117,7 +117,7 @@ mainCliOptions2=LOGGING_LEVEL_INFO
 mainCliOptions3=LOGGING_LEVEL_DEBUG
 mainCliOptions4=SHOW_ERRORS
 mainCliOptions5=REACTOR_FAIL_FAST
-pluginPid=95393
+pluginPid=880
 preferTestsFromInStream=false
 providerConfiguration=org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
 reportsDirectory=/Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/target/surefire-reports
