@@ -35,6 +35,7 @@
 /Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/service/AuthService.java
 /Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/service/ActivityServiceImpl.java
 /Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/repository/MonthlyScoreRepository.java
+/Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/config/WebConfig.java
 /Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/service/DashboardServiceImpl.java
 /Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/controller/IssueController.java
 /Users/khalidalao/github-classroom/BrunelCS/cs2701-2025-26-groupa20-startup2/back-end/src/main/java/Startup2/coursework/model/BusinessType.java

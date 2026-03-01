@@ -2,6 +2,30 @@ import React, { useState } from 'react';
 import styles from './ResourceForm.module.css';
 import { filterOptions } from '../utils/MockResources';
 
+// Mapping from display strings to backend enum values
+const typeMap = {
+  'Guide': 'Guide',
+  'Video': 'Video',
+  'Blueprint': 'Blueprint',
+  'Case Study': 'CaseStudy',
+  'Quiz': 'Quiz'
+};
+
+const issueMap = {
+  'Physical Entry': 'PhysicalEntry',
+  'Customer Service': 'CustomerService',
+  'Digital Accessibility': 'DigitalAccessibility',
+  'Restrooms': 'Restrooms',
+  'Seating & Tables': 'SeatingTables'
+};
+
+const businessTypeMap = {
+  'Retail Store': 'RetailStore',
+  'Restaurant': 'Restaurant',
+  'Office': 'Office',
+  'Any': 'Any'
+};
+
 const ResourceForm = ({ resourceToEdit, onSubmit, onCancel }) => {
     const defaultFormData = {
         title: '',
@@ -10,7 +34,7 @@ const ResourceForm = ({ resourceToEdit, onSubmit, onCancel }) => {
         longContent: '',
         quizData: [],
         type: filterOptions.contentTypes[0] || 'Guide',
-        issue: filterOptions.issueCategories[0] || 'Physical Entry',
+        issueCategory: filterOptions.issueCategories[0] || 'Physical Entry',  // renamed from 'issue'
         businessType: filterOptions.businessTypes[0] || 'Any',
     };
 
@@ -54,7 +78,17 @@ const ResourceForm = ({ resourceToEdit, onSubmit, onCancel }) => {
         e.preventDefault();
         if (!formData.title || !formData.description) return alert('Title and description are required.');
         if (formData.type === 'Quiz' && (!formData.quizData || formData.quizData.length === 0)) return alert('Quiz type requires at least one question.');
-        onSubmit(formData);
+
+        // Map the display values to backend enums
+        const payload = {
+            ...formData,
+            type: typeMap[formData.type],
+            issueCategory: issueMap[formData.issueCategory],  
+            businessType: businessTypeMap[formData.businessType],
+        };
+        
+        delete payload.issue;
+        onSubmit(payload);
     };
 
     const isLinkRequired = formData.type === 'Video' || formData.type === 'Blueprint' || formData.type === 'Case Study';
@@ -116,10 +150,14 @@ const ResourceForm = ({ resourceToEdit, onSubmit, onCancel }) => {
             )}
 
             <label className={styles.label}>Target Issue Category</label>
-            <select name="issue" value={formData.issue} onChange={handleChange} className={styles.select}>{filterOptions.issueCategories.map(issue => <option key={issue} value={issue}>{issue}</option>)}</select>
+            <select name="issueCategory" value={formData.issueCategory} onChange={handleChange} className={styles.select}>
+                {filterOptions.issueCategories.map(issue => <option key={issue} value={issue}>{issue}</option>)}
+            </select>
 
             <label className={styles.label}>Target Business Type</label>
-            <select name="businessType" value={formData.businessType} onChange={handleChange} className={styles.select}>{filterOptions.businessTypes.map(type => <option key={type} value={type}>{type}</option>)}</select>
+            <select name="businessType" value={formData.businessType} onChange={handleChange} className={styles.select}>
+                {filterOptions.businessTypes.map(type => <option key={type} value={type}>{type}</option>)}
+            </select>
 
             <div className={styles.actions}>
                 <button type="submit" className={styles.primaryButton}>{isEdit ? 'Save Changes' : 'Publish Resource'}</button>

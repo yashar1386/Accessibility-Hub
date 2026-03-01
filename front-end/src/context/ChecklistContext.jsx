@@ -27,15 +27,18 @@ export const ChecklistProvider = ({ children }) => {
     }
   };
 
-  const toggleItem = async (id) => {
-    try {
-      const item = items.find(i => i.id === id);
-      const response = await api.put(`/checklist/items/${id}`, { done: !item.done });
-      setItems(prev => prev.map(i => i.id === id ? response.data : i));
-    } catch (error) {
-      console.error('Toggle failed', error);
-    }
-  };
+ const toggleItem = async (id) => {
+  try {
+    const item = items.find(i => i.id === id);
+    const response = await api.put(`/checklist/items/${id}`, {
+      text: item.text,   // include the current text
+      done: !item.done
+    });
+    setItems(prev => prev.map(i => i.id === id ? response.data : i));
+  } catch (error) {
+    console.error('Toggle failed', error);
+  }
+};
 
   const addNewItem = async (text) => {
     if (!text.trim()) return;
