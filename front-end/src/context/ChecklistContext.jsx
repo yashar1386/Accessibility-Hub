@@ -1,103 +1,86 @@
 import React, { createContext, useState, useEffect, useContext } from 'react';
+import api from '../api/axiosConfig';
 
 const ChecklistContext = createContext();
 
 export const useChecklist = () => {
   const context = useContext(ChecklistContext);
-  if (!context) {
-    throw new Error('useChecklist must be used within a ChecklistProvider');
-  }
+  if (!context) throw new Error('useChecklist must be used within ChecklistProvider');
   return context;
 };
 
 export const ChecklistProvider = ({ children }) => {
-  const initialItems = [
-    { id: 1, text: "Does the page look good", done: false, file: null },
-    { id: 2, text: "Keyboard nav still need some work tbh", done: false, file: null },
-    { id: 3, text: "Checkbox working ", done: false, file: null },
-    { id: 4, text: "Does the toggle button break when it hasa filee in it", done: false, file: null },
-    { id: 5, text: "Does the progress bar work", done: false, file: null },
-    { id: 6, text: "Does the refresh keep suff saved", done: false, file: null },
-    { id: 7, text: "Does the upload file work", done: false, file: null },
-    { id: 8, text: "does the delete button still work", done: false, file: null },
-  ];
-
-  // Load from localStorage or use initial items
-  const [items, setItems] = useState(() => {
-    const saved = localStorage.getItem("checklistItems");
-    return saved ? JSON.parse(saved) : initialItems;
-  });
-
-  const [hideCompleted, setHideCompleted] = useState(() => {
-    const saved = localStorage.getItem("hideCompleted");
-    return saved === "true";
-  });
-
-  // Calculate progress
-  const progress = items.length > 0 ? 
-    (items.filter((i) => i.done).length / items.length) * 100 : 0;
-
-  // Save to localStorage whenever items change
-  useEffect(() => {
-    localStorage.setItem("checklistItems", JSON.stringify(items));
-  }, [items]);
+  const [items, setItems] = useState([]);
+  const [hideCompleted, setHideCompleted] = useState(false);
 
   useEffect(() => {
-    localStorage.setItem("hideCompleted", hideCompleted);
-  }, [hideCompleted]);
+    fetchItems();
+    
+  }, []);
 
-  
-  const toggleItem = (id) => {
-    setItems((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, done: !item.done } : item
-      )
-    );
+  const fetchItems = async () => {
+    try {
+      const response = await api.get('/checklist/items');
+      setItems(response.data);
+    } catch (error) {
+      console.error('Failed to fetch checklist items', error);
+    }
   };
 
-  const addNewItem = (text) => {
+  const toggleItem = async (id) => {
+    try {
+      const item = items.find(i => i.id === id);
+      const response = await api.put(`/checklist/items/${id}`, { done: !item.done });
+      setItems(prev => prev.map(i => i.id === id ? response.data : i));
+    } catch (error) {
+      console.error('Toggle failed', error);
+    }
+  };
+
+  const addNewItem = async (text) => {
     if (!text.trim()) return;
-    
-    const newEntry = {
-      id: Date.now(),
-      text: text.trim(),
-      done: false,
-      file: null,
-    };
-    
-    setItems((prev) => [...prev, newEntry]);
+    try {
+      const response = await api.post('/checklist/items', { text, done: false });
+      setItems(prev => [...prev, response.data]);
+    } catch (error) {
+      console.error('Add item failed', error);
+    }
   };
 
-  const deleteItem = (id) => {
-    setItems((prev) => prev.filter((item) => item.id !== id));
+  const deleteItem = async (id) => {
+    try {
+      await api.delete(`/checklist/items/${id}`);
+      setItems(prev => prev.filter(i => i.id !== id));
+    } catch (error) {
+      console.error('Delete failed', error);
+    }
   };
 
-  const uploadFile = (id, file) => {
-    setItems((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, file: file.name } : item
-      )
-    );
+  const uploadFile = async (id, file) => {
+    if (!file) return;
+    const formData = new FormData();
+    formData.append('file', file);
+    try {
+      const response = await api.post(`/checklist/items/${id}/upload`, formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+      setItems(prev => prev.map(i => i.id === id ? response.data : i));
+    } catch (error) {
+      console.error('File upload failed', error);
+    }
   };
 
-  const getProgressColor = () => {
-    if (progress <= 40) return 'red';
-    if (progress <= 70) return 'yellow';
-    return 'green';
-  };
-
-  const getStatusText = () => {
-    if (progress <= 40) return 'Needs Attention';
-    if (progress <= 70) return 'On Track';
-    return 'Excellent';
-  };
+  // Progress calculation based on items
+  const progress = items.length > 0 ? (items.filter(i => i.done).length / items.length) * 100 : 0;
+  const progressColor = progress <= 40 ? 'red' : progress <= 70 ? 'yellow' : 'green';
+  const statusText = progress <= 40 ? 'Needs Attention' : progress <= 70 ? 'On Track' : 'Excellent';
 
   const value = {
     items,
     hideCompleted,
     progress: Math.round(progress),
-    progressColor: getProgressColor(),
-    statusText: getStatusText(),
+    progressColor,
+    statusText,
     toggleItem,
     addNewItem,
     deleteItem,

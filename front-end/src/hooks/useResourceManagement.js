@@ -1,28 +1,48 @@
-import { useState, useCallback } from 'react';
-import { MockResources } from '../utils/MockResources';
-
-const getNextId = data => {
-    const maxId = data.reduce((max, r) => Math.max(max, r.id), 0);
-    return maxId + 1;
-};
+import { useState, useCallback, useEffect } from 'react';
+import api from '../api/axiosConfig';
 
 export const useResourceManagement = () => {
-    const [resources, setResources] = useState(MockResources || []);
+  const [resources, setResources] = useState([]);
 
-    const addResource = useCallback(newResource => {
-        setResources(prev => {
-            const id = getNextId(prev);
-            return [...prev, { ...newResource, id }];
-        });
-    }, []);
+  const fetchResources = useCallback(async () => {
+    try {
+      const response = await api.get('/resources');
+      setResources(response.data);
+    } catch (error) {
+      console.error('Failed to fetch resources', error);
+    }
+  }, []);
 
-    const editResource = useCallback((id, updatedFields) => {
-        setResources(prev => prev.map(resource => (resource.id === id ? { ...resource, ...updatedFields } : resource)));
-    }, []);
+  useEffect(() => {
+    fetchResources();
+  }, [fetchResources]);
 
-    const removeResource = useCallback(id => {
-        setResources(prev => prev.filter(resource => resource.id !== id));
-    }, []);
+  const addResource = useCallback(async (newResource) => {
+    try {
+      const response = await api.post('/resources', newResource);
+      setResources(prev => [...prev, response.data]);
+    } catch (error) {
+      console.error('Failed to add resource', error);
+    }
+  }, []);
 
-    return { allResources: resources, addResource, editResource, removeResource };
+  const editResource = useCallback(async (id, updatedFields) => {
+    try {
+      const response = await api.put(`/resources/${id}`, updatedFields);
+      setResources(prev => prev.map(r => r.id === id ? response.data : r));
+    } catch (error) {
+      console.error('Failed to update resource', error);
+    }
+  }, []);
+
+  const removeResource = useCallback(async (id) => {
+    try {
+      await api.delete(`/resources/${id}`);
+      setResources(prev => prev.filter(r => r.id !== id));
+    } catch (error) {
+      console.error('Failed to delete resource', error);
+    }
+  }, []);
+
+  return { allResources: resources, addResource, editResource, removeResource };
 };

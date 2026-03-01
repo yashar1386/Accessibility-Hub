@@ -16,45 +16,71 @@ const Dashboard = () => {
 
   const userName = user?.name || "User";
 
- 
+  // Load all dashboard data
+  const loadDashboardData = async () => {
+    setLoading(true);
+    try {
+      const [issuesData, chartData, activitiesData] = await Promise.all([
+        issueService.getIssues(),
+        chartService.getChart(),
+        activityService.getActivities(),
+      ]);
+      setIssues(issuesData);
+      setChart(chartData);
+      setActivities(activitiesData);
+    } catch (error) {
+      console.error("Failed to load dashboard data", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
     loadDashboardData();
   }, []);
 
-  const loadDashboardData = () => {
-    const issuesData = issueService.getIssues();
-    const chartData = chartService.getChart();
-    const activitiesData = activityService.getActivities();
-    setIssues(issuesData);
-    setChart(chartData);
-    setActivities(activitiesData);
-    setLoading(false);
+  const refreshData = async () => {
+    try {
+      const [issuesData, chartData, activitiesData] = await Promise.all([
+        issueService.getIssues(),
+        chartService.getChart(),
+        activityService.getActivities(),
+      ]);
+      setIssues(issuesData);
+      setChart(chartData);
+      setActivities(activitiesData);
+    } catch (error) {
+      console.error("Failed to refresh dashboard data", error);
+    }
   };
 
- 
-  const refreshData = () => {
-    setIssues(issueService.getIssues());
-    setChart(chartService.getChart());
-    setActivities(activityService.getActivities());
+  const handleCreate = async (newIssue) => {
+    try {
+      await issueService.createIssue(newIssue);
+      await refreshData();
+    } catch (error) {
+      console.error("Create issue failed", error);
+    }
   };
 
- 
-  const handleCreate = (newIssue) => {
-    issueService.createIssue(newIssue);
-    refreshData();
+  const handleEdit = async (id, updatedFields) => {
+    try {
+      await issueService.updateIssue(id, updatedFields);
+      await refreshData();
+    } catch (error) {
+      console.error("Update issue failed", error);
+    }
   };
 
-  const handleEdit = (id, updatedFields) => {
-    issueService.updateIssue(id, updatedFields);
-    refreshData();
+  const handleDelete = async (id) => {
+    try {
+      await issueService.deleteIssue(id);
+      await refreshData();
+    } catch (error) {
+      console.error("Delete issue failed", error);
+    }
   };
 
-  const handleDelete = (id) => {
-    issueService.deleteIssue(id);
-    refreshData();
-  };
-
-  
   const overallScore = issues.length
     ? Math.round(
         (issues.filter((i) => i.severity !== 'high').length / issues.length) * 100
@@ -63,7 +89,6 @@ const Dashboard = () => {
   const activeIssues = issues.length;
   const urgentIssues = issues.filter((i) => i.severity === 'high').length;
 
-  
   const getMonthlyChange = () => {
     if (!chart || chart.scores.length < 2) return 0;
     const lastMonth = chart.scores[chart.scores.length - 1];
@@ -72,7 +97,6 @@ const Dashboard = () => {
   };
   const monthlyChange = getMonthlyChange();
 
-  
   const formatTimestamp = (timestamp) => {
     const diff = Date.now() - timestamp;
     const minutes = Math.floor(diff / 60000);
@@ -86,14 +110,12 @@ const Dashboard = () => {
 
   return (
     <>
-      {/* Welcome section */}
       <section className="welcome-section">
         <h2>Welcome back, {userName}!</h2>
         <p>Here's your current accessibility status</p>
         <button onClick={logout}>Logout</button>
       </section>
 
-     
       <section className="metric-row">
         <div className="metric-card">
           <h3>OVERALL SCORE</h3>
@@ -116,9 +138,7 @@ const Dashboard = () => {
         </div>
       </section>
 
-      {/* Main grid */}
       <section className="main-grid">
-        
         <div className="progress-card">
           <h3>PROGRESS OVER TIME</h3>
           <div className="fake-chart">
@@ -137,7 +157,6 @@ const Dashboard = () => {
           </div>
         </div>
 
-        {/* Issues table with full CRUD */}
         <div className="common-issues-card">
           <h3>MANAGE ISSUES</h3>
           {loading ? (
@@ -160,7 +179,6 @@ const Dashboard = () => {
           <Link to="/dashboard/learn" className="secondary-btn">View Learning Resources</Link>
         </div>
 
-        
         <div className="activity-card">
           <h3>RECENT ACTIVITY</h3>
           {activities.map((act) => (

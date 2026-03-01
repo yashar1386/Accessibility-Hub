@@ -1,14 +1,15 @@
 import React, { useState } from "react";
+import { useAuth } from "../../hooks/useAuth";
 import styles from '../../pages/Login/login.module.css';
 
 function RegisterForm({ onSuccess, onSwitchToLogin }) {
+  const { register } = useAuth();
   const [form, setForm] = useState({
     businessName: "",
     email: "",
     password: "",
     confirmPassword: "",
   });
-
   const [error, setError] = useState("");
 
   const handleChange = (e) => {
@@ -24,7 +25,7 @@ function RegisterForm({ onSuccess, onSwitchToLogin }) {
     return null;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
 
@@ -34,15 +35,12 @@ function RegisterForm({ onSuccess, onSwitchToLogin }) {
       return;
     }
 
-    // MOCK REGISTER (backend will replace this)
-    const payload = {
-      businessName: form.businessName,
-      email: form.email,
-    };
-
-    console.log("Register success:", payload);
-
-    if (onSuccess) onSuccess(payload);
+    try {
+      await register(form.businessName, form.email, form.password);
+      if (onSuccess) onSuccess();
+    } catch (err) {
+      setError("Registration failed. Email may already be in use.");
+    }
   };
 
   return (
