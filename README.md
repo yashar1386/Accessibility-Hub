@@ -29,8 +29,7 @@ Yashar Refahi |2422041| Learning Resources Library
 ---
 Fawaz Qasir |2376813| Compliance Checklist
 ---
-Hussnain Ashraf |2337868| Improvement Planning 
----
+
 
 
 ---
@@ -43,7 +42,7 @@ Hussnain Ashraf |2337868| Improvement Planning
 
 ### Motivation: Create a website that gives businesses the proper tools and resources to improve their spaces to better suit the disabled community 
 
-### Features: Business User Authentication, Accessibility Insights Dashboard, Learning Resources Library, Improvement Planning, Compliance Checklist
+### Features: Business User Authentication, Accessibility Insights Dashboard, Learning Resources Library, Compliance Checklist
 
 ---
 
